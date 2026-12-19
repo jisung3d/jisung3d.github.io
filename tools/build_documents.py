@@ -24,7 +24,7 @@ FLY, STREET, VFX = (
 QUICK = "https://news.samsung.com/global/how-to-use-ar-on-the-galaxy-s10-to-find-the-perfect-appliances-for-your-home"
 PHOTO = "https://news.samsung.com/global/video-galaxy-s21-tech-talk-9-gallery-and-photo-editor"
 APPOINTMENTS = [
-    ("NAVER LABS", "Senior Research Scientist", "Feb 2022 - Present"),
+    ("NAVER LABS", "Senior Applied Research Scientist", "Feb 2022 - Present"),
     ("Samsung Research", "Creative Leader, Team ReMo", "Jan 2021 - Jan 2022"),
     ("Samsung Electronics", "Staff Engineer, Mobile Communications", "Mar 2018 - Dec 2020"),
 ]
@@ -243,7 +243,7 @@ def overview(d):
     d.draw(42, 40, "CURRICULUM VITAE", "mono", 8.9, BLUE, tracking=.95)
     d.draw(570, 40, "3D COMPUTER VISION", "mono", 8.9, MUTED, right=True, tracking=.95)
     d.draw(41, 84, "Jisung Yoo", "name", 30, INK, tracking=-.7)
-    d.draw(570, 82, "Senior Research Scientist at NAVER LABS", "heading", 12, INK, right=True)
+    d.draw(570, 82, "Senior Applied Research Scientist at NAVER LABS", "heading", 12, INK, right=True)
     d.contacts(109)
     d.rule(123, BLUE, 1.25)
     d.draw(42, 151, "CURRENT RESEARCH", "heading", 10, BLUE, tracking=1.15)

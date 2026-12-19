@@ -21,4 +21,4 @@ python3 -m venv ../jisung-docs-env
 ../jisung-docs-env/bin/python tools/build_documents.py assets
 ```
 
-Review the one-page resume and every page of the CV before committing. Verify that the employment titles, academic dates, publications and patent records agree with the site. The resume heading describes the research specialty. The appointments list uses the employer's title.
+Review the one-page resume and every page of the CV before committing. Verify that the employment titles, academic dates, publications and patent records agree with the site. Keep the NAVER LABS role consistent in the resume heading, appointments list, CV overview, website metadata and social preview.
