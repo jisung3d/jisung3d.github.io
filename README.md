@@ -1,21 +1,24 @@
-# Jisung Yoo — research portfolio
+# Jisung Yoo · Applied research in 3D vision
 
-Static HTML/CSS portfolio at https://jisung3d.github.io/. No build step, analytics, or application login is required.
+[Portfolio](https://jisung3d.github.io/) · [Resume](assets/Jisung_Yoo_Resume_2026.pdf) · [Research CV](assets/Jisung_Yoo_CV_2026.pdf)
 
-Open `index.html` locally. Official YouTube players need an internet connection. All paper figures were recovered from the existing public homepage; retain original attribution and replace these preview-resolution figures with the original image files if available.
+GitHub Pages serves this directory from `main`. The site uses plain HTML, CSS and SVG. It has no client-side scripts, analytics or frontend build step.
 
-Content order: biography with public 2026 Resume/CV and contact links → selected NAVER work and ten live links → grouped research interests and current research → experience → all six publications → Awards & Honors. The duplicate document/contact section at the bottom has been removed.
+## Editing the site
 
-Validation completed: all six publication entries, ten NAVER Map destinations, three official NAVER video embeds, local image/PDF references, and internal anchors are present. The PDF files match the supplied latest public 2026 Resume/CV exactly.
+- Update the profile, projects, research, experience, publications and patents in `index.html`. Keep the existing section IDs and PDF paths stable for shared links.
+- `assets/camera-paths.svg` is a schematic of a street-level capture path and a virtual aerial path. The share image is `assets/social-preview.png` at 1200 × 630, with its editable SVG alongside it. Keep the two diagrams in sync.
+- The project disclosures contain official NAVER LABS videos and direct links to the original articles. The ten live examples point to NAVER Map. Paper illustrations come from the original portfolio and link to the corresponding papers.
+- For local review, run `python3 -m http.server 8000` at the repository root and open [the preview](http://localhost:8000/). Check the narrow and desktop layouts, links and disclosures. Embedded videos require network access and a valid HTTP referrer.
 
-The September 18, 2026 revision aligns the biography, project descriptions, research interests, and experience with the owner's approved positioning: 3D Reconstruction · Neural Rendering · Generative 3D. Official service names are NAVER Map Street View 3D and NAVER Map Flying View 3D. Current work aims to extend reconstructed real-world scenes for visual simulation along diverse trajectories beyond the original capture paths, targeting robotics and autonomous driving. Connecting persistent 3D scene representations to world models is presented as a longer-term research interest, not an already delivered capability.
+## Editing the documents
 
-Review coverage for this revision: source checks preserve every existing link and local asset, including all six publications, three official video embeds, ten map destinations, and the exact public Resume/CV files. Static document renders were inspected at desktop and narrow mobile widths. These renders do not execute scripts or videos and are not a substitute for browser testing. The review browser's URL policy blocked the local preview, so interactive browser layout, live video playback, and NAVER Map behavior remain unverified. Some paper figures are preview-resolution captures from the original public homepage.
+The PDFs are checked in. Edit the content and layout in [the Python source](tools/build_documents.py) on macOS with Helvetica Neue, Avenir Next and Menlo installed. Use a local virtual environment outside the repository.
 
-NAVER Map links were supplied by the owner; direct playback was unavailable in the review browser.
+```sh
+python3 -m venv ../jisung-docs-env
+../jisung-docs-env/bin/python -m pip install reportlab==4.4.10
+../jisung-docs-env/bin/python tools/build_documents.py assets
+```
 
-GitHub Pages publishes the root folder from `main` using the repository's existing configuration. The owner reviewed the draft and explicitly approved publication on September 18, 2026, including removal of the duplicate footer links and restoration of Awards & Honors. The two recognition entries are sourced from page 4 of the public 2026 CV: Samsung Ph.D. Scholarship (Mar 2013–Feb 2017) and Silver Prize, Korean Physics Olympiad (2005). No additional deployment workflow is needed. Relative asset URLs support local preview and GitHub Pages.
-
-Sources: existing public homepage at https://sites.google.com/site/jisungcv, the user's latest public 2026 Resume/CV, user-provided public project descriptions, official NAVER LABS articles/videos, and the linked publications. No internal research sources are included.
-
-Sharing metadata uses `assets/social-preview.png` (1200×630) and a JY favicon. Editable SVG sources are included. Mobile publication entries put the full-width title and text before a compact figure; larger screens keep figures on the left.
+Review the one-page resume and every page of the CV before committing. Verify that the employment titles, academic dates, publications and patent records agree with the site. The resume heading describes the research specialty. The appointments list uses the employer's title.
