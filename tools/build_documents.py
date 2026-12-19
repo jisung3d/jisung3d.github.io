@@ -290,39 +290,41 @@ def industry(d):
     d.role(111, *APPOINTMENTS[0])
     y = d.entry(134, "Aerial imagery", "Developed dense matching and multi-view stereo preprocessing for "
                 "drone images. Used geometry to guide 3D Gaussian Splatting in urban scenes.", FLY)
-    y = d.entry(y+6, "City-scale rendering", "Contributed to tiled training for city-scale 3D Gaussian models and "
+    y = d.entry(y+5, "City-scale rendering", "Contributed to tiled training for city-scale 3D Gaussian models and "
                 "level-of-detail rendering for smooth transitions as the camera moves.", FLY)
-    y = d.entry(y+6, "Street-level mapping", "Estimated depth from multi-camera mapping rigs, stitched "
+    y = d.entry(y+5, "Street-level mapping", "Estimated depth from multi-camera mapping rigs, stitched "
                 "RGB-D panoramas and generated simplified meshes for navigation between viewpoints.", STREET)
-    y = d.entry(y+6, "Digital twins", "Reconstructed dense point clouds and meshes from multiple views "
+    y = d.entry(y+5, "Digital twins", "Reconstructed dense point clouds and meshes from multiple views "
                 "and built 3D Gaussian representations of urban environments.")
-    y = d.entry(y+6, "Media and visual effects", "Reconstructed real locations and trained 3D Gaussian "
+    y = d.entry(y+5, "Media and visual effects", "Reconstructed real locations and trained 3D Gaussian "
                 "models to render shots along virtual camera paths.", VFX)
-    y = d.entry(y+6, "Ongoing research", "Investigating how to change scene appearance while preserving "
+    y = d.entry(y+5, "Ongoing research", "Investigating how to change scene appearance while preserving "
                 "geometry, and how to keep generated details consistent when different paths revisit the same location.")
     x = d.draw(42, y+6, "NAVER LABS videos", "bold", 10.5, INK)
     for label, video in [("Flying View 3D", "MG3cO70XGd0"), ("Street View 3D", "E2NV9gotpDA"),
                          ("Media and VFX", "PWK4Ir7qV8U")]:
         x = d.draw(x+15, y+6, label, "medium", 10.5, BLUE, url="https://www.youtube.com/watch?v="+video)
 
-    d.role(y+40, *APPOINTMENTS[1])
-    y = d.para(y+61, "Led Team ReMo (Reconstruct Moments), an incubation team exploring AR and VR "
+    d.role(y+36, *APPOINTMENTS[1])
+    y = d.para(y+57, "Led Team ReMo (Reconstruct Moments), an incubation team exploring AR and VR "
                "applications and business models for 3D content creation on smartphones. Prototyped "
                "animatable avatars from single images and interactive 3D photos from image sequences.")
 
-    d.role(y+15, *APPOINTMENTS[2])
-    y = d.entry(y+36, "QuickMeasure", "Developed core AR measurement technology for the Galaxy S10 5G, "
+    d.role(y+12, *APPOINTMENTS[2])
+    y = d.entry(y+33, "QuickMeasure", "Developed core AR measurement technology for the Galaxy S10 5G, "
                 "using a time-of-flight sensor to measure the dimensions of real objects.", QUICK)
-    y = d.entry(y+6, "My Filters", "Developed a method to transfer the color and tone of a reference "
+    y = d.entry(y+5, "My Filters", "Developed a method to transfer the color and tone of a reference "
                 "photo to a camera filter on the Galaxy S20 series.", PAPER)
-    y = d.entry(y+6, "Photo Remaster", "Built the Galaxy S21 on-device pipeline that identifies "
-                "degradation, enhances photos and recommends results to the user.", PHOTO)
-    y = d.entry(y+6, "Depth and segmentation", "Studied joint learning of depth and segmentation. "
+    y = d.entry(y+5, "Photo Remaster", "Led cross-team integration of the Galaxy S21 pipeline, from "
+                "on-device degradation detection and image restoration to recommendations in Samsung Gallery.", PHOTO)
+    y = d.entry(y+5, "Depth and segmentation", "Studied joint learning of depth and segmentation. "
                 "Created human depth maps using multi-view stereo and synthetic training data using Unreal Engine.")
 
     d.section(y+17, "Technical expertise")
-    y = d.entry(y+42, "3D vision", "Multi-view stereo, RGB-D reconstruction, visual SLAM, novel view "
-                "synthesis, 3D Gaussian Splatting, video diffusion and feed-forward 3D reconstruction.")
+    y = d.entry(y+42, "3D vision and rendering", "Multi-view stereo, RGB-D reconstruction, visual SLAM, "
+                "3D Gaussian Splatting, neural rendering and novel view synthesis.")
+    y = d.entry(y+5, "Current research", "Video diffusion and feed-forward 3D reconstruction for consistent views")
+    y = d.para(y, "beyond the capture path.", x=55)
     y = d.entry(y+5, "Imaging", "Depth estimation, segmentation, image enhancement and style transfer.")
     d.entry(y+5, "Programming and platforms", "C, C++, CUDA, OpenGL, Three.js and Android.")
     d.end("02   /   04     INDUSTRIAL RESEARCH")
@@ -376,21 +378,27 @@ def patents(d):
             y = d.para(y, part, 87, "bold", 11.1, 14.7, INK)
         y = d.para(y, authors, 87, size=10.4, leading=14.7)
         d.draw(87, y, f"U.S. Patent {number:,}", "medium", 10.4, BLUE, url=patent_url(number))
-        y += 31
+        y += 23
 
-    d.section(y+4, "Korean patent applications")
-    d.draw(42, y+31, "NAVER LABS", "bold", 11.5, INK)
-    d.draw(570, y+31, "2025 - Present", "body", 10.1, MUTED, right=True)
-    y = d.para(y+48, "Co-inventor on three applications covering 3D mapping, two for Street View 3D and "
+    d.section(y+4, "Korean patent and applications")
+    d.draw(42, y+30, "2024", "mono", 9.7, MUTED)
+    y = d.para(y+30, "Method and system for generating 3D street view model", 87, "bold", 11.1, 14.7, INK)
+    y = d.para(y, "using 3D building model and road model", 87, "bold", 11.1, 14.7, INK)
+    x = d.draw(87, y, "J. Yoo (sole inventor)", "body", 10.4)
+    d.draw(x+12, y, "Granted patent KR 10-2700729", "medium", 10.4, BLUE,
+           url="https://patents.google.com/patent/KR102700729B1/en")
+    d.draw(42, y+24, "NAVER LABS", "bold", 11.5, INK)
+    d.draw(570, y+24, "2025 - Present", "body", 10.1, MUTED, right=True)
+    y = d.para(y+41, "Co-inventor on three applications covering 3D mapping, two for Street View 3D and "
                "one for Flying View 3D.")
 
     d.section(y+18, "Teaching")
     d.role(y+45, "KAIST", "Teaching Assistant", "2011 - 2012")
     d.draw(42, y+63, "Multiple View Geometry for Computer Vision and Matrix Computation.")
 
-    d.section(y+98, "Awards and honors")
-    d.role(y+125, "Samsung Ph.D. Scholarship", "Samsung Electronics", "Mar 2013 - Feb 2017")
-    d.role(y+150, "Silver Prize", "Korean Physics Olympiad", "2005")
+    d.section(y+92, "Awards and honors")
+    d.role(y+119, "Samsung Ph.D. Scholarship", "Samsung Electronics", "Mar 2013 - Feb 2017")
+    d.role(y+144, "Silver Prize", "Korean Physics Olympiad", "2005")
     d.end("04   /   04     PATENTS, TEACHING AND HONORS")
 
 
