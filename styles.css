@@ -74,7 +74,10 @@ section { padding: 2.7rem 0; }
 .intro-copy .eyebrow { margin-bottom: 1rem; }
 .position { font: 600 1.19rem/1.36 var(--display); color: var(--ink); margin: .7rem 0 1.4rem; letter-spacing: -.015em; }
 .intro-copy p + p:last-of-type { margin-top: .85rem; }
+.intro-copy p, .description, .research-copy p, .role p, .paper p, .patents li > span:last-child { text-wrap: pretty; }
 .profile-links { gap: .45rem 1.25rem; margin-top: 1.35rem; }
+.profile-links span { display: inline-flex; flex-wrap: wrap; gap: inherit; }
+.position span, .service { white-space: nowrap; }
 .profile-links a {
   font-size: .94rem;
   padding: .18rem 0;
@@ -125,6 +128,10 @@ iframe { display: block; border: 0; width: 100%; aspect-ratio: 16 / 9; }
 .project-content p { margin-bottom: .7rem; }
 .demos { display: grid; grid-template-columns: auto 1fr; gap: 1.6rem; margin-top: 1rem; align-items: start; }
 .demos summary { padding-right: .5rem; }
+@media (max-width: 67rem) and (min-width: 62.01rem) {
+  .project summary { grid-template-columns: 1.6rem minmax(0, 1fr) minmax(0, 1.62fr) auto; gap: .85rem; }
+  .description { font-size: .88rem; }
+}
 .demos p { color: var(--muted); max-width: 40rem; margin: .75rem 0; }
 .places { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; }
 .places span { color: var(--muted); margin-left: .25rem; font-size: .82rem; }
@@ -205,7 +212,7 @@ footer > span { margin-right: auto; }
   nav { display: grid; grid-template-columns: auto auto auto; column-gap: .7rem; row-gap: 0; }
   nav a { font-size: .85rem; }
   nav a:nth-child(3n) { text-align: right; }
-  .position { font-size: 1rem; text-wrap: balance; }
+  .position { font-size: 1rem; }
   .profile-links { margin-top: 1rem; gap: .1rem 1.05rem; }
   .profile-links a { padding-block: .35rem; }
   .demos summary, .places a { padding-block: .25rem; }

@@ -24,7 +24,7 @@
   <meta name="theme-color" content="#102334">
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="styles.css?v=20261219">
+  <link rel="stylesheet" href="styles.css?v=20261219b">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Jisung Yoo","alternateName":"유지성","jobTitle":"Senior Research Scientist","worksFor":{"@type":"Organization","name":"NAVER LABS"},"alumniOf":{"@type":"CollegeOrUniversity","name":"KAIST"},"url":"https://jisung3d.github.io/","image":"https://jisung3d.github.io/assets/portrait.jpg","email":"mailto:jisung.lucas.yoo@gmail.com","knowsAbout":["3D reconstruction","Neural rendering","3D Gaussian Splatting","Generative 3D","Computational photography"],"sameAs":["https://scholar.google.co.kr/citations?user=WkfzxM8AAAAJ","https://www.linkedin.com/in/jisung-yoo-7b340662","https://github.com/jisung3d"]}
   </script>
@@ -51,15 +51,19 @@
       <div class="intro-copy">
         <p class="eyebrow">Applied research in 3D vision</p>
         <h1 id="name">Jisung Yoo</h1>
-        <p class="position">Senior Research Scientist at NAVER LABS</p>
-        <p>I build 3D models of cities from street-level and aerial imagery. My work on reconstruction and neural rendering powers Street View 3D and Flying View 3D in NAVER Map.</p>
+        <p class="position"><span>Senior Research Scientist</span> <span>at NAVER LABS</span></p>
+        <p>I build 3D models of cities from street-level and aerial imagery. My work on reconstruction and neural rendering powers <span class="service">Street View 3D</span> and <span class="service">Flying View 3D</span> in <span class="service">NAVER Map</span>.</p>
         <p>I study how generative video models can fill gaps in 3D maps, from roads hidden by traffic to rooftops beyond the reach of street-level cameras.</p>
         <div class="profile-links">
-          <a href="assets/Jisung_Yoo_Resume_2026.pdf" type="application/pdf" aria-label="Resume (PDF)">Resume</a>
-          <a href="assets/Jisung_Yoo_CV_2026.pdf" type="application/pdf" aria-label="Research CV (PDF)">Research CV</a>
-          <a href="https://scholar.google.co.kr/citations?user=WkfzxM8AAAAJ&amp;hl=en">Google Scholar</a>
-          <a href="https://www.linkedin.com/in/jisung-yoo-7b340662">LinkedIn</a>
-          <a href="https://github.com/jisung3d">GitHub</a>
+          <span>
+            <a href="assets/Jisung_Yoo_Resume_2026.pdf" type="application/pdf" aria-label="Resume (PDF)">Resume</a>
+            <a href="assets/Jisung_Yoo_CV_2026.pdf" type="application/pdf" aria-label="Research CV (PDF)">Research CV</a>
+          </span>
+          <span>
+            <a href="https://scholar.google.co.kr/citations?user=WkfzxM8AAAAJ&amp;hl=en">Google Scholar</a>
+            <a href="https://www.linkedin.com/in/jisung-yoo-7b340662">LinkedIn</a>
+            <a href="https://github.com/jisung3d">GitHub</a>
+          </span>
         </div>
       </div>
       <figure class="scene">
@@ -78,7 +82,7 @@
           <summary>
             <span class="number">01</span>
             <span class="project-title" id="project-1">NAVER Map Flying View 3D</span>
-            <span class="description">Aerial stereo, tiled 3D Gaussian Splatting and level-of-detail rendering</span>
+            <span class="description">Aerial stereo, tiled 3D Gaussian Splatting and LoD rendering</span>
             <span class="toggle">Video<span class="sr-only"> and contributions</span></span>
           </summary>
           <div class="project-content">
@@ -97,7 +101,7 @@
           <summary>
             <span class="number">02</span>
             <span class="project-title" id="project-2">NAVER Map Street View 3D</span>
-            <span class="description">Multi-view stereo, RGB-D panoramas and mesh reconstruction</span>
+            <span class="description">Multi-view stereo, RGB-D panoramas and 3D meshes</span>
             <span class="toggle">Video<span class="sr-only"> and contributions</span></span>
           </summary>
           <div class="project-content">
@@ -116,7 +120,7 @@
           <summary>
             <span class="number">03</span>
             <span class="project-title" id="project-3">Novel views for media and VFX</span>
-            <span class="description">Dense reconstruction and 3D Gaussian rendering for virtual cameras</span>
+            <span class="description">Dense reconstruction and 3DGS for virtual camera paths</span>
             <span class="toggle">Video<span class="sr-only"> and contributions</span></span>
           </summary>
           <div class="project-content">
@@ -223,7 +227,7 @@
         <a href="https://scholar.google.co.kr/citations?user=WkfzxM8AAAAJ&amp;hl=en">Google Scholar</a>
       </div>
       <article class="paper">
-        <a class="paper-figure" href="https://arxiv.org/abs/2007.07925" tabindex="-1" aria-hidden="true"><img src="assets/filter-style-transfer.jpg" alt="Examples of photo filter style transfer from the original publication" loading="lazy" width="266" height="176" decoding="async"></a>
+        <a class="paper-figure" href="https://arxiv.org/abs/2007.07925" tabindex="-1" aria-hidden="true"><img src="assets/filter-style-transfer.jpg" alt="Examples of photo filter style transfer from the original publication" width="266" height="176" decoding="async"></a>
         <div>
           <span class="venue spotlight">ECCV 2020 · Spotlight</span>
           <h3><a href="https://arxiv.org/abs/2007.07925">Filter Style Transfer between Photos</a></h3>
@@ -232,7 +236,7 @@
         </div>
       </article>
       <article class="paper">
-        <a class="paper-figure" href="https://www.mdpi.com/1424-8220/20/18/5102" tabindex="-1" aria-hidden="true"><img src="assets/hdr.jpg" alt="Pyramid inter-attention network for high dynamic range imaging" loading="lazy" width="266" height="107" decoding="async"></a>
+        <a class="paper-figure" href="https://www.mdpi.com/1424-8220/20/18/5102" tabindex="-1" aria-hidden="true"><img src="assets/hdr.jpg" alt="Pyramid inter-attention network for high dynamic range imaging" width="266" height="107" decoding="async"></a>
         <div>
           <span class="venue">Sensors · 2020</span>
           <h3><a href="https://www.mdpi.com/1424-8220/20/18/5102">Pyramid Inter-Attention for High Dynamic Range Imaging</a></h3>
@@ -241,7 +245,7 @@
         </div>
       </article>
       <article class="paper">
-        <a class="paper-figure" href="https://www.sciencedirect.com/science/article/abs/pii/S0923596516301655" tabindex="-1" aria-hidden="true"><img src="assets/run-length.jpg" alt="Object reconstruction examples using run-length representation" loading="lazy" width="266" height="188" decoding="async"></a>
+        <a class="paper-figure" href="https://www.sciencedirect.com/science/article/abs/pii/S0923596516301655" tabindex="-1" aria-hidden="true"><img src="assets/run-length.jpg" alt="Object reconstruction examples using run-length representation" width="266" height="188" decoding="async"></a>
         <div>
           <span class="venue">Signal Processing: Image Communication · 2017</span>
           <h3><a href="https://www.sciencedirect.com/science/article/abs/pii/S0923596516301655">Image-based object reconstruction using run-length representation</a></h3>
@@ -250,7 +254,7 @@
         </div>
       </article>
       <article class="paper">
-        <a class="paper-figure" href="https://ieeexplore.ieee.org/document/6915847" tabindex="-1" aria-hidden="true"><img src="assets/visual-hull.jpg" alt="Visual hull-based geometric data compression results" loading="lazy" width="266" height="158" decoding="async"></a>
+        <a class="paper-figure" href="https://ieeexplore.ieee.org/document/6915847" tabindex="-1" aria-hidden="true"><img src="assets/visual-hull.jpg" alt="Visual hull-based geometric data compression results" width="266" height="158" decoding="async"></a>
         <div>
           <span class="venue">IEEE TCSVT · 2015</span>
           <h3><a href="https://ieeexplore.ieee.org/document/6915847">Visual Hull-Based Geometric Data Compression of a 3-D Object</a></h3>
@@ -259,7 +263,7 @@
         </div>
       </article>
       <article class="paper">
-        <a class="paper-figure" href="https://www.sciencedirect.com/science/article/abs/pii/S0031320314000685" tabindex="-1" aria-hidden="true"><img src="assets/template-matching.jpg" alt="Scale-invariant template matching results" loading="lazy" width="84" height="37" decoding="async"></a>
+        <a class="paper-figure" href="https://www.sciencedirect.com/science/article/abs/pii/S0031320314000685" tabindex="-1" aria-hidden="true"><img src="assets/template-matching.jpg" alt="Scale-invariant template matching results" width="84" height="37" decoding="async"></a>
         <div>
           <span class="venue">Pattern Recognition · 2014</span>
           <h3><a href="https://www.sciencedirect.com/science/article/abs/pii/S0031320314000685">Scale-invariant template matching using histogram of dominant gradients</a></h3>
@@ -268,7 +272,7 @@
         </div>
       </article>
       <article class="paper">
-        <a class="paper-figure" href="https://doi.org/10.3837/tiis.2013.10.008" tabindex="-1" aria-hidden="true"><img src="assets/stitching-a.jpg" alt="Input views for regional linear warping" loading="lazy" width="266" height="100" decoding="async"></a>
+        <a class="paper-figure" href="https://doi.org/10.3837/tiis.2013.10.008" tabindex="-1" aria-hidden="true"><img src="assets/stitching-a.jpg" alt="Input views for regional linear warping" width="266" height="100" decoding="async"></a>
         <div>
           <span class="venue">KSII TIIS · 2013</span>
           <h3><a href="https://doi.org/10.3837/tiis.2013.10.008">Regional Linear Warping for Image Stitching with Dominant Edge Extraction</a></h3>
