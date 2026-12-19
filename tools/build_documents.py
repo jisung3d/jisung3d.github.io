@@ -220,8 +220,9 @@ def resume(path):
     y = d.entry(y+34, "My Filters", "Developed the method that lets Galaxy S20 users create camera "
                 "filters from the colors and tones of a reference photo.", PAPER)
     y = d.entry(y+4, "QuickMeasure", "Developed time-of-flight AR measurement technology for the Galaxy S10 5G.", QUICK)
-    y = d.entry(y+4, "Photo Remaster", "Built an on-device pipeline to detect image degradation, "
-                "enhance photos and recommend results. The feature shipped on the Galaxy S21 series.", PHOTO)
+    y = d.entry(y+4, "Photo Remaster", "Built and tested the end-to-end on-device photo "
+                "enhancement pipeline that shipped on the Galaxy S21. Led cross-team integration "
+                "and handled QA.", PHOTO)
 
     d.section(y+12, "Education and selected research")
     d.role(y+39, "KAIST", "Ph.D. and B.Eng. in Electrical Engineering", "2018 and 2010")
@@ -315,8 +316,9 @@ def industry(d):
                 "using a time-of-flight sensor to measure the dimensions of real objects.", QUICK)
     y = d.entry(y+5, "My Filters", "Developed a method to transfer the color and tone of a reference "
                 "photo to a camera filter on the Galaxy S20 series.", PAPER)
-    y = d.entry(y+5, "Photo Remaster", "Led cross-team integration of the Galaxy S21 pipeline, from "
-                "on-device degradation detection and image restoration to recommendations in Samsung Gallery.", PHOTO)
+    y = d.entry(y+5, "Photo Remaster", "Built the end-to-end on-device pipeline for the Galaxy S21, "
+                "from degradation detection to image restoration and result validation. Led cross-team "
+                "integration and handled testing and QA.", PHOTO)
     y = d.entry(y+5, "Depth and segmentation", "Studied joint learning of depth and segmentation. "
                 "Created human depth maps using multi-view stereo and synthetic training data using Unreal Engine.")
 
