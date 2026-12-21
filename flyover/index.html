@@ -180,6 +180,48 @@ dialog{border:none;border-radius:20px;max-width:95%;width:450px}dialog input{dis
 @media(max-height:540px) and (orientation:landscape){body.big .controls{bottom:8px;left:14px;transform:none;width:54%;flex-direction:row;gap:10px}body.big .controls .depthrow{flex-shrink:0;font-size:.85rem}body.big .controls .modes{width:270px}body.big .controls .modes .ico{display:none}body.big #viewport{padding:8px 10px 10px}body.big .picture{margin-bottom:5px}body.big .instruments{margin:0 0 0 auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
+
+/* Real-world examples */
+.fieldGuide{padding:48px 0 40px;max-width:1170px}
+.placeTitle{display:flex;align-items:center;gap:20px}
+.placeTitle h2{font-size:clamp(1.5rem,2.5vw,2.12rem);line-height:1.28;letter-spacing:-.047em}
+.placeTitle p{font-size:1.05rem;color:#445877;margin:7px 0 0;line-height:1.55}
+.guidePanel{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:12px;background:#f1f6ff;margin:25px 0 0;padding:22px 26px;line-height:1.72;border-radius:17px;color:#344c6a}
+.guidePanel b{display:block;font-size:1.05rem;line-height:1.53;color:#102446;margin-bottom:5px}
+.guidePanel strong{font-weight:660;color:#144ebd}
+.guideFine{border-top:1px solid #d3e0f6;grid-column:1/-1;padding-top:11px;font-size:.947rem}
+.tested{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#536682;font-size:.925rem;line-height:1.5;margin:12px 0 26px}
+.tested span:first-child{color:#23374f;font-weight:700;margin-right:5px}
+.spotFilters{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:11px}
+.spotFilters button{border-radius:24px;font-size:.955rem;font-weight:600;padding:0 17px;height:41px;color:#3b526f;border:1px solid #dae3ee;background:#fff}
+.spotFilters button[aria-pressed=true]{color:#fff;background:#1c3459;border-color:#1c3459}
+.spotFilters button:hover{border-color:#315faa}
+.spotList{margin:0;padding:0;list-style:none;border-top:1px solid #ccdaed}
+.spot:not([hidden]){display:grid;grid-template-columns:minmax(200px,1.12fr) minmax(245px,1.78fr) auto;gap:23px;align-items:center;border-bottom:1px solid #dfe7f2;padding:20px 0}
+.placeMeta{font-size:.89rem;display:flex;gap:10px;align-items:center;color:#465e7d;line-height:1.5}
+.placeMeta span{font-weight:650}.placeMeta span:after{content:"";border-right:1px solid #cbd6e7;margin-left:10px}
+.placeMeta a,.evidenceText a,.guideFine a{color:#215bc7;text-decoration:underline;text-decoration-color:#afc8f0;text-underline-offset:3px}
+.spot h3{font-size:1.13rem;letter-spacing:-.035em;margin:4px 0 0;line-height:1.42}
+.spot p{font-size:1rem;line-height:1.65;letter-spacing:-.024em;color:#3f526a}
+.placeBtns{display:flex;gap:7px;align-items:center}
+.placeBtns>*{font-size:.93rem;font-weight:615;display:inline-flex;gap:6px;align-items:center;justify-content:center;height:43px;padding:0 13px;white-space:nowrap;border-radius:11px;background:white;color:#364e70;border:1px solid #d6e1ef}
+.placeBtns .ico{width:17px;height:17px}.placeBtns>*:hover{background:#f2f6fc}
+.placeBtns .launch3d{color:white;background:var(--blue);border-color:var(--blue)}
+.placeBtns .launch3d:hover{background:#154fca}
+.placeBtns .coordCopy{border-color:transparent;padding:0 8px}
+.evidenceText{margin-top:20px;color:var(--muted);font-size:.94rem;line-height:1.72}
+.evidenceText p{margin:6px 0}.evidenceText strong{font-weight:650;color:#293d5a}
+#coordDialog .btn{margin:14px 0 0 auto}
+@media(min-width:761px) and (max-width:1080px){nav{gap:clamp(12px,1.8vw,19px);margin:0}nav a{font-size:.92rem}}
+@media(max-width:955px){.spot:not([hidden]){grid-template-columns:1fr auto;gap:5px 16px}.spot p{grid-column:1}.placeBtns{grid-column:2;grid-row:1/3}.placeBtns>*{padding:0 10px}}
+@media(max-width:815px){.headerRow{gap:9px}.share{padding:0 11px}.logo{font-size:1.075rem}}
+@media(max-width:760px){.fieldGuide{padding:31px 0}.placeTitle{align-items:flex-start;gap:11px}.placeTitle .mapIcon{width:48px}.placeTitle h2{font-size:1.41rem}.placeTitle p{font-size:1rem}.guidePanel{grid-template-columns:1fr;padding:18px;gap:13px;margin-top:19px}.guidePanel b{margin-bottom:2px}.tested{gap:3px 6px;font-size:.89rem}.tested span:nth-child(2){display:block}.tested span:first-child{width:100%}
+.spotFilters{gap:5px;justify-content:flex-start}.spotFilters button{font-size:.915rem;padding:0 11px;height:42px}
+.spot:not([hidden]){display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:19px 0}.placeBtns{gap:6px;margin-top:3px}.placeBtns>*{height:44px;font-size:.93rem;padding:0 9px;flex:1}
+.spot h3{margin-top:3px}.placeName{display:flex;gap:4px;flex-direction:column}.spot p{line-height:1.58}.placeBtns .coordCopy{padding:0 5px}}
+@media(max-width:425px){.spotFilters{display:grid;grid-template-columns:1fr 1.35fr 1fr 1fr}.spotFilters button{padding:0 4px;font-size:.88rem}.placeBtns>*{gap:4px;padding:0 5px;font-size:.9rem}.placeTitle .mapIcon{width:40px}.placeTitle{gap:10px}.placeTitle h2{font-size:1.32rem}.tested{display:block}.tested span{display:block}.tested span:nth-child(2):after{content:""}}
+@media(max-width:360px){.placeBtns .ico{display:none}.spotFilters{grid-template-columns:1fr 1fr}}
+
 </style>
 
 
@@ -187,7 +229,7 @@ dialog{border:none;border-radius:20px;max-width:95%;width:450px}dialog input{dis
 <body>
 <header class="topBar"><div class="wrap headerRow">
  <a href="#demo" class="logo"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cg%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22m18%2022%2015-3v5L18%2033%203%2024v-5z%22%20fill%3D%22%231756d8%22%20stroke%3D%22%231756d8%22%2F%3E%3Cpath%20d%3D%22m18%2015%2015-3v5L18%2026%203%2017v-5z%22%20fill%3D%22%234289ff%22%20stroke%3D%22%234289ff%22%2F%3E%3Cpath%20d%3D%22M18%202%2033%2010%2018%2019%203%2010z%22%20stroke%3D%22%2385b7ff%22%20fill%3D%22%2385b7ff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="32" height="32">Spatial Notes</a>
- <nav id="mainnav" aria-label="본문"><a href="#demo" aria-current="location">3D 데모</a><a href="#render">렌더링 원리</a><a href="#research">관련 연구</a><a href="#patent">특허 해설</a></nav>
+ <nav id="mainnav" aria-label="본문"><a href="#demo" aria-current="location">3D 데모</a><a href="#places">장소 보기</a><a href="#render">렌더링 원리</a><a href="#research">관련 연구</a><a href="#patent">특허 해설</a></nav>
  <button id="share" class="btn share"><svg class="ico i-link" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 13 4-4m-7 2-2 2a4.25 4.25 0 0 0 6 6l3-3a4.25 4.25 0 0 0 .3-5.7M17 13l2-2a4.25 4.25 0 0 0-6-6l-3 3a4.25 4.25 0 0 0-.3 5.7"/></svg><span>링크 복사</span></button>
  <button id="menu" class="iconButton" aria-label="목차" aria-controls="mainnav" aria-expanded="false"><svg class="ico i-menu" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ico i-close" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
 </div></header>
@@ -231,11 +273,119 @@ dialog{border:none;border-radius:20px;max-width:95%;width:450px}dialog input{dis
   </div>
  </div>
 </section>
-<aside class="real"><div class="wrap route">
+<aside class="real" id="places" aria-labelledby="places-heading">
+ <div class="wrap fieldGuide">
+ <div class="placeTitle">
  <div class="mapIcon" aria-hidden="true"><svg viewBox="0 0 80 64" fill="none"><path d="M4 22 28 14 50 22 74 14V52L50 60 28 52 4 60Z" fill="#c3e1ff"/><path d="M4 22 28 14V52L4 60z" fill="#d6ebff"/><path d="M28 14 50 22V60L28 52Z" fill="#aecdf0"/><path d="M6 26 24 20 19 37 6 42ZM51 39 74 31V44L51 52Z" fill="#7ace8b"/><path d="m4 48 24-8 22 8 24-8M18 18l-5 39M28 23l22 8 24-8M61 18l4 37" stroke="#fff" stroke-width="3"/><path d="M53 16c0 9-14 24-14 24S25 25 25 16a14 14 0 0 1 28 0z" fill="#2465f5"/><circle cx="39" cy="16" r="5.2" fill="#fff"/></svg></div>
- <div><h2>뉴욕 브라이언트 파크에서 비교하기</h2><p>위 모형은 원리 설명용입니다. 실제 지도에서는 공원 가장자리의 나무와 건물이 겹치는 지점을 돌려보세요.</p></div>
- <a class="btn mapLink" href="https://maps.apple.com/frame?map=satellite&amp;center=40.7536,-73.9836&amp;heading=105&amp;pitch=52&amp;distance=650" target="_blank" rel="noopener noreferrer"><svg class="ico i-map" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5.7 6-2.7 7 2.7 6-2.7v15l-6 2.7-7-2.7-6 2.7zm6-2.7v15m7-12.3v15"/></svg>Apple 지도에서 열기</a>
-</div></aside>
+ <div><h2 id="places-heading">신형 Flyover를 살펴볼 10곳</h2>
+ <p>8개 도시에서 수목의 가림과 건축물의 윤곽을 비교해 보세요. 위의 모형은 원리 설명용입니다.</p></div>
+ </div>
+ <div class="guidePanel">
+ <div><b>Mac·iPhone에서</b> <strong>앱에서 3D</strong>를 누르고 지도 앱을 여세요. 평면으로 보이면 <strong>위성</strong> 보기에서 오른쪽의 <strong>3D</strong> 버튼을 누르세요. <strong>2D</strong>가 보이면 이미 입체 화면입니다.</div>
+ <div><b>지구본이 뜨거나 앱이 열리지 않으면</b> <strong>장소 핀</strong>을 열거나, <strong>좌표 복사</strong> 후 지도 앱 검색창에 붙여넣으세요. 웹에서는 기기에 따라 3D 보기가 제한될 수 있습니다.</div>
+ <div class="guideFine">Mac에서 나침반을 좌우로 드래그하거나 ⌥ 키와 좌우 방향키로 회전합니다. 기울기는 오른쪽 슬라이더로 조절하세요. <a href="https://support.apple.com/ko-kr/guide/maps/mps36380d1ed/mac" target="_blank" rel="noopener noreferrer">조작법</a></div>
+ </div>
+ <p class="tested"><span>시연 환경</span> <span>macOS 27.3 (26C62)</span> <span>Apple 지도 3.0 (2972.22.9.10.11)</span></p>
+ <div class="spotFilters" role="group" aria-label="관찰할 장소 선택"><button data-focus="all" aria-pressed="true">전체 10</button><button data-focus="tile" aria-pressed="false">타일 분석 3</button><button data-focus="tree" aria-pressed="false">수목 5</button><button data-focus="arch" aria-pressed="false">건축 5</button></div>
+ <ul class="spotList">
+<li class="spot" data-category="tree">
+ <div class="placeName"><div class="placeMeta"><span>뉴욕</span><a href="https://pkg.go.dev/github.com/Henkek221/orbis#readme-coverage-classic-and-apple-s-new-3d-format" target="_blank" rel="noopener noreferrer" aria-label="브라이언트 파크 근거 · Orbis의 신형 타일 지역 비교">도시 내 추천</a></div><h3>브라이언트 파크</h3></div>
+ <p>공원 가장자리에서 나무 사이로 건물 벽이 드러나는 순간을 살펴보세요.</p>
+ <div class="placeBtns">
+  <a class="launch3d" aria-label="브라이언트 파크 지도 앱에서 3D로 열기" href="maps://maps.apple.com/frame?center=40.753767,-73.983581&amp;distance=485&amp;heading=30&amp;map=hybrid&amp;pitch=50&amp;span=0.0035,0.0048"><svg class="ico i-map" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5.7 6-2.7 7 2.7 6-2.7v15l-6 2.7-7-2.7-6 2.7zm6-2.7v15m7-12.3v15"/></svg>앱에서 3D</a>
+  <a class="placeLink" aria-label="브라이언트 파크 Apple 지도 장소 핀 열기" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?coordinate=40.753767,-73.983581&amp;name=Bryant%20Park&amp;place-id=I6A88EC7F96378C6F&amp;map=hybrid"><svg class="ico i-pin" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.9"/></svg>장소 핀</a>
+  <button class="coordCopy" data-point="40.753767,-73.983581" aria-label="브라이언트 파크 좌표 복사 40.753767,-73.983581" title="40.753767,-73.983581"><svg class="ico i-copy" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2"/><rect x="8" y="8" width="13" height="13" rx="2"/></svg>좌표 복사</button>
+ </div>
+</li>
+<li class="spot" data-category="arch tile">
+ <div class="placeName"><div class="placeMeta"><span>도쿄</span><a href="https://github.com/nmt3325/apple-maps-r3d-research#readme" target="_blank" rel="noopener noreferrer" aria-label="도쿄 타워 근거 · 도쿄 타워 R3D 분석">타일 분석</a></div><h3>도쿄 타워</h3></div>
+ <p>철골 사이로 보이는 배경과 탑 아래 나무를 함께 비교하세요.</p>
+ <div class="placeBtns">
+  <a class="launch3d" aria-label="도쿄 타워 지도 앱에서 3D로 열기" href="maps://maps.apple.com/frame?center=35.658558,139.745504&amp;distance=780&amp;heading=60&amp;map=hybrid&amp;pitch=52&amp;span=0.0035,0.0048"><svg class="ico i-map" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5.7 6-2.7 7 2.7 6-2.7v15l-6 2.7-7-2.7-6 2.7zm6-2.7v15m7-12.3v15"/></svg>앱에서 3D</a>
+  <a class="placeLink" aria-label="도쿄 타워 Apple 지도 장소 핀 열기" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?coordinate=35.658558,139.745504&amp;name=Tokyo%20Tower&amp;place-id=I9F5C79B7A59D296F&amp;map=hybrid"><svg class="ico i-pin" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.9"/></svg>장소 핀</a>
+  <button class="coordCopy" data-point="35.658558,139.745504" aria-label="도쿄 타워 좌표 복사 35.658558,139.745504" title="35.658558,139.745504"><svg class="ico i-copy" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2"/><rect x="8" y="8" width="13" height="13" rx="2"/></svg>좌표 복사</button>
+ </div>
+</li>
+<li class="spot" data-category="arch tile">
+ <div class="placeName"><div class="placeMeta"><span>베를린</span><a href="https://pkg.go.dev/github.com/Henkek221/orbis#readme-coverage-classic-and-apple-s-new-3d-format" target="_blank" rel="noopener noreferrer" aria-label="브란덴부르크문 근거 · Orbis의 신형 타일 지역 비교">타일 분석</a></div><h3>브란덴부르크문</h3></div>
+ <p>기둥 사이의 빈 공간과 문 뒤쪽 공원의 나무가 겹치는 지점을 보세요.</p>
+ <div class="placeBtns">
+  <a class="launch3d" aria-label="브란덴부르크문 지도 앱에서 3D로 열기" href="maps://maps.apple.com/frame?center=52.516252,13.377706&amp;distance=370&amp;heading=275&amp;map=hybrid&amp;pitch=52&amp;span=0.0035,0.0048"><svg class="ico i-map" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5.7 6-2.7 7 2.7 6-2.7v15l-6 2.7-7-2.7-6 2.7zm6-2.7v15m7-12.3v15"/></svg>앱에서 3D</a>
+  <a class="placeLink" aria-label="브란덴부르크문 Apple 지도 장소 핀 열기" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?coordinate=52.516252,13.377706&amp;name=Brandenburg%20Gate&amp;place-id=IB5FF34E8D667B55F&amp;map=hybrid"><svg class="ico i-pin" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.9"/></svg>장소 핀</a>
+  <button class="coordCopy" data-point="52.516252,13.377706" aria-label="브란덴부르크문 좌표 복사 52.516252,13.377706" title="52.516252,13.377706"><svg class="ico i-copy" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2"/><rect x="8" y="8" width="13" height="13" rx="2"/></svg>좌표 복사</button>
+ </div>
+</li>
+<li class="spot" data-category="tree tile">
+ <div class="placeName"><div class="placeMeta"><span>호놀룰루</span><a href="https://github.com/nmt3325/apple-maps-r3d-research/blob/main/docs/HEIGHT_LAYERS.md" target="_blank" rel="noopener noreferrer" aria-label="와이키키 힐튼 앞 해변 근거 · 오아후 R3D 분석">타일 분석</a></div><h3>와이키키 힐튼 앞 해변</h3></div>
+ <p>해변 쪽에서 야자수 잎과 고층 건물의 경계를 따라 회전해 보세요.</p>
+ <div class="placeBtns">
+  <a class="launch3d" aria-label="와이키키 힐튼 앞 해변 지도 앱에서 3D로 열기" href="maps://maps.apple.com/frame?center=21.282800,-157.836900&amp;distance=540&amp;heading=38&amp;map=hybrid&amp;pitch=48&amp;span=0.0035,0.0048"><svg class="ico i-map" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5.7 6-2.7 7 2.7 6-2.7v15l-6 2.7-7-2.7-6 2.7zm6-2.7v15m7-12.3v15"/></svg>앱에서 3D</a>
+  <a class="placeLink" aria-label="와이키키 힐튼 앞 해변 Apple 지도 장소 핀 열기" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?coordinate=21.283830,-157.836072&amp;name=Hilton%20Hawaiian%20Village%20Waikiki%20Beach%20Resort&amp;place-id=I745006B5781C570B&amp;map=hybrid"><svg class="ico i-pin" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.9"/></svg>장소 핀</a>
+  <button class="coordCopy" data-point="21.282800,-157.836900" aria-label="와이키키 힐튼 앞 해변 좌표 복사 21.282800,-157.836900" title="21.282800,-157.836900"><svg class="ico i-copy" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2"/><rect x="8" y="8" width="13" height="13" rx="2"/></svg>좌표 복사</button>
+ </div>
+</li>
+<li class="spot" data-category="arch">
+ <div class="placeName"><div class="placeMeta"><span>뉴욕</span><a href="https://github.com/Henkek221/orbis#readme" target="_blank" rel="noopener noreferrer" aria-label="엠파이어 스테이트 빌딩 근거 · Orbis 시연">공개 시연</a></div><h3>엠파이어 스테이트 빌딩</h3></div>
+ <p>계단식 지붕과 꼭대기 첨탑이 주변 건물과 겹칠 때의 윤곽을 보세요.</p>
+ <div class="placeBtns">
+  <a class="launch3d" aria-label="엠파이어 스테이트 빌딩 지도 앱에서 3D로 열기" href="maps://maps.apple.com/frame?center=40.748479,-73.985411&amp;distance=1040&amp;heading=330&amp;map=hybrid&amp;pitch=49&amp;span=0.0035,0.0048"><svg class="ico i-map" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5.7 6-2.7 7 2.7 6-2.7v15l-6 2.7-7-2.7-6 2.7zm6-2.7v15m7-12.3v15"/></svg>앱에서 3D</a>
+  <a class="placeLink" aria-label="엠파이어 스테이트 빌딩 Apple 지도 장소 핀 열기" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?coordinate=40.748479,-73.985411&amp;name=Empire%20State%20Building&amp;place-id=IB88D8A181823BB67&amp;map=hybrid"><svg class="ico i-pin" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.9"/></svg>장소 핀</a>
+  <button class="coordCopy" data-point="40.748479,-73.985411" aria-label="엠파이어 스테이트 빌딩 좌표 복사 40.748479,-73.985411" title="40.748479,-73.985411"><svg class="ico i-copy" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2"/><rect x="8" y="8" width="13" height="13" rx="2"/></svg>좌표 복사</button>
+ </div>
+</li>
+<li class="spot" data-category="tree">
+ <div class="placeName"><div class="placeMeta"><span>뉴욕</span><a href="https://appleinsider.com/articles/26/06/09/pretty-trees-and-local-lists-apple-maps-gets-a-big-upgrade-in-ios-27" target="_blank" rel="noopener noreferrer" aria-label="센트럴 파크 · 베데스다 테라스 근거 · AppleInsider의 비교">공원 비교 보도</a></div><h3>센트럴 파크 · 베데스다 테라스</h3></div>
+ <p>분수에서 호수 쪽으로 시선을 옮기며 수관 사이로 보이는 길을 살펴보세요.</p>
+ <div class="placeBtns">
+  <a class="launch3d" aria-label="센트럴 파크 · 베데스다 테라스 지도 앱에서 3D로 열기" href="maps://maps.apple.com/frame?center=40.773860,-73.970952&amp;distance=440&amp;heading=318&amp;map=hybrid&amp;pitch=50&amp;span=0.0035,0.0048"><svg class="ico i-map" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5.7 6-2.7 7 2.7 6-2.7v15l-6 2.7-7-2.7-6 2.7zm6-2.7v15m7-12.3v15"/></svg>앱에서 3D</a>
+  <a class="placeLink" aria-label="센트럴 파크 · 베데스다 테라스 Apple 지도 장소 핀 열기" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?coordinate=40.773860,-73.970952&amp;name=Bethesda%20Terrace&amp;place-id=I25C4CC24D033A968&amp;map=hybrid"><svg class="ico i-pin" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.9"/></svg>장소 핀</a>
+  <button class="coordCopy" data-point="40.773860,-73.970952" aria-label="센트럴 파크 · 베데스다 테라스 좌표 복사 40.773860,-73.970952" title="40.773860,-73.970952"><svg class="ico i-copy" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2"/><rect x="8" y="8" width="13" height="13" rx="2"/></svg>좌표 복사</button>
+ </div>
+</li>
+<li class="spot" data-category="arch">
+ <div class="placeName"><div class="placeMeta"><span>런던</span><a href="https://pkg.go.dev/github.com/Henkek221/orbis#readme-coverage-classic-and-apple-s-new-3d-format" target="_blank" rel="noopener noreferrer" aria-label="버킹엄 궁전 근거 · Orbis의 신형 타일 지역 비교">도시 내 추천</a></div><h3>버킹엄 궁전</h3></div>
+ <p>규칙적인 궁전 창문과 정원 나무의 불규칙한 외곽을 비교하세요.</p>
+ <div class="placeBtns">
+  <a class="launch3d" aria-label="버킹엄 궁전 지도 앱에서 3D로 열기" href="maps://maps.apple.com/frame?center=51.501330,-0.141889&amp;distance=590&amp;heading=242&amp;map=hybrid&amp;pitch=48&amp;span=0.0035,0.0048"><svg class="ico i-map" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5.7 6-2.7 7 2.7 6-2.7v15l-6 2.7-7-2.7-6 2.7zm6-2.7v15m7-12.3v15"/></svg>앱에서 3D</a>
+  <a class="placeLink" aria-label="버킹엄 궁전 Apple 지도 장소 핀 열기" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?coordinate=51.501330,-0.141889&amp;name=Buckingham%20Palace&amp;place-id=I5B787CCEF920219F&amp;map=hybrid"><svg class="ico i-pin" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.9"/></svg>장소 핀</a>
+  <button class="coordCopy" data-point="51.501330,-0.141889" aria-label="버킹엄 궁전 좌표 복사 51.501330,-0.141889" title="51.501330,-0.141889"><svg class="ico i-copy" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2"/><rect x="8" y="8" width="13" height="13" rx="2"/></svg>좌표 복사</button>
+ </div>
+</li>
+<li class="spot" data-category="tree">
+ <div class="placeName"><div class="placeMeta"><span>함부르크</span><a href="https://pkg.go.dev/github.com/Henkek221/orbis#readme-coverage-classic-and-apple-s-new-3d-format" target="_blank" rel="noopener noreferrer" aria-label="플란텐 운 블로멘 공원 근거 · Orbis의 신형 타일 지역 비교">도시 내 추천</a></div><h3>플란텐 운 블로멘 공원</h3></div>
+ <p>카메라를 돌려 산책로와 연못 가장자리가 잎 뒤로 가려지는 모습을 보세요.</p>
+ <div class="placeBtns">
+  <a class="launch3d" aria-label="플란텐 운 블로멘 공원 지도 앱에서 3D로 열기" href="maps://maps.apple.com/frame?center=53.562266,9.981616&amp;distance=510&amp;heading=104&amp;map=hybrid&amp;pitch=49&amp;span=0.0035,0.0048"><svg class="ico i-map" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5.7 6-2.7 7 2.7 6-2.7v15l-6 2.7-7-2.7-6 2.7zm6-2.7v15m7-12.3v15"/></svg>앱에서 3D</a>
+  <a class="placeLink" aria-label="플란텐 운 블로멘 공원 Apple 지도 장소 핀 열기" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?coordinate=53.562266,9.981616&amp;name=Planten%20un%20Blomen&amp;place-id=IA7A2DC025D36489&amp;map=hybrid"><svg class="ico i-pin" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.9"/></svg>장소 핀</a>
+  <button class="coordCopy" data-point="53.562266,9.981616" aria-label="플란텐 운 블로멘 공원 좌표 복사 53.562266,9.981616" title="53.562266,9.981616"><svg class="ico i-copy" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2"/><rect x="8" y="8" width="13" height="13" rx="2"/></svg>좌표 복사</button>
+ </div>
+</li>
+<li class="spot" data-category="arch">
+ <div class="placeName"><div class="placeMeta"><span>쿠퍼티노</span><a href="https://appleinsider.com/articles/26/06/09/pretty-trees-and-local-lists-apple-maps-gets-a-big-upgrade-in-ios-27" target="_blank" rel="noopener noreferrer" aria-label="애플 파크 근거 · AppleInsider의 비교">도시 내 추천</a></div><h3>애플 파크</h3></div>
+ <p>원형 건물 지붕의 연속적인 곡선과 안뜰 수목의 깊이 차이를 보세요.</p>
+ <div class="placeBtns">
+  <a class="launch3d" aria-label="애플 파크 지도 앱에서 3D로 열기" href="maps://maps.apple.com/frame?center=37.334859,-122.009040&amp;distance=1480&amp;heading=26&amp;map=hybrid&amp;pitch=43&amp;span=0.0035,0.0048"><svg class="ico i-map" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5.7 6-2.7 7 2.7 6-2.7v15l-6 2.7-7-2.7-6 2.7zm6-2.7v15m7-12.3v15"/></svg>앱에서 3D</a>
+  <a class="placeLink" aria-label="애플 파크 Apple 지도 장소 핀 열기" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?coordinate=37.334859,-122.009040&amp;name=Apple%20Park&amp;place-id=I7C250D2CDCB364A&amp;map=hybrid"><svg class="ico i-pin" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.9"/></svg>장소 핀</a>
+  <button class="coordCopy" data-point="37.334859,-122.009040" aria-label="애플 파크 좌표 복사 37.334859,-122.009040" title="37.334859,-122.009040"><svg class="ico i-copy" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2"/><rect x="8" y="8" width="13" height="13" rx="2"/></svg>좌표 복사</button>
+ </div>
+</li>
+<li class="spot" data-category="tree">
+ <div class="placeName"><div class="placeMeta"><span>보스턴</span><a href="https://sixcolors.com/post/2026/09/ios-27-review-little-things-mean-a-lot/" target="_blank" rel="noopener noreferrer" aria-label="보스턴 퍼블릭 가든 근거 · Six Colors의 iOS 27 비교">도시 내 추천</a></div><h3>보스턴 퍼블릭 가든</h3></div>
+ <p>연못 위 다리의 난간과 양쪽 나무가 만나는 부분을 확대해 보세요.</p>
+ <div class="placeBtns">
+  <a class="launch3d" aria-label="보스턴 퍼블릭 가든 지도 앱에서 3D로 열기" href="maps://maps.apple.com/frame?center=42.354120,-71.070455&amp;distance=550&amp;heading=314&amp;map=hybrid&amp;pitch=52&amp;span=0.0035,0.0048"><svg class="ico i-map" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5.7 6-2.7 7 2.7 6-2.7v15l-6 2.7-7-2.7-6 2.7zm6-2.7v15m7-12.3v15"/></svg>앱에서 3D</a>
+  <a class="placeLink" aria-label="보스턴 퍼블릭 가든 Apple 지도 장소 핀 열기" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?coordinate=42.354120,-71.070455&amp;name=Boston%20Public%20Garden&amp;place-id=IC83D2F66B8768403&amp;map=hybrid"><svg class="ico i-pin" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.9"/></svg>장소 핀</a>
+  <button class="coordCopy" data-point="42.354120,-71.070455" aria-label="보스턴 퍼블릭 가든 좌표 복사 42.354120,-71.070455" title="42.354120,-71.070455"><svg class="ico i-copy" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2"/><rect x="8" y="8" width="13" height="13" rx="2"/></svg>좌표 복사</button>
+ </div>
+</li>
+ </ul>
+ <div class="evidenceText">
+ <p><strong>근거를 구분해 읽기</strong>  <a href="https://www.apple.com/newsroom/2026/06/apple-unveils-innovative-features-and-intelligence-experiences-across-services/" target="_blank" rel="noopener noreferrer">Apple은 일부 도시의 개선을 발표했습니다.</a> 이 목록은 공개 자료로 선별한 관찰 지점이며 지역·기기·확대 수준에 따라 보이는 데이터가 다를 수 있습니다.</p>
+ <p><strong>타일 분석</strong>은 해당 지점 주변에서 신형 R3D 데이터가 확인된 사례입니다. <strong>도시 내 추천</strong>은 개선이 보고된 도시 안에서 고른 장소입니다. 센트럴 파크의 비교 보도는 공원 단위입니다. 도시명 옆의 출처를 누르면 각 근거가 열립니다.</p>
+ <p>와이키키의 3D 링크는 공개 분석에 쓰인 해변 쪽 좌표를, 장소 핀은 인접한 힐튼 리조트를 가리킵니다.</p>
+ </div>
+ </div>
+</aside>
 <article class="article">
  <section id="render">
  <p class="kicker">Rendering</p>
@@ -257,7 +407,7 @@ dialog{border:none;border-radius:20px;max-width:95%;width:450px}dialog input{dis
  <p>먼저 불투명 메시를 그리면서 각 픽셀에 가장 가까운 표면의 깊이를 기록합니다. 스플랫을 그릴 때는 같은 픽셀의 메시보다 뒤에 있는 부분을 제외합니다. 한 장의 삼각형도 일부만 벽에 가려질 수 있습니다.</p>
  <div class="depthCompare"><div><canvas aria-label="깊이 검사로 건물에 가려진 잎을 제외한 모형" role="img"></canvas><b>깊이 검사 켬</b><p>뒤쪽 잎이 벽에 가려집니다.</p></div><div><canvas aria-label="건물 외벽을 뚫고 보이는 나뭇잎" role="img"></canvas><b>깊이 검사 끔</b><p>건물 뒤의 잎까지 벽 위에 섞입니다.</p></div></div>
  <details><summary>이 데모의 렌더러는 어떻게 동작할까?</summary><div><p>브라우저에서 직접 계산하는 소프트웨어 렌더러입니다. 건물과 지면에는 삼각형 면마다 색을 지정하고, 수관에는 독립된 반투명 삼각형 20,240개를 배치했습니다. 시점을 바꾸면 꼭짓점을 다시 투영하고, 스플랫 중심의 깊이를 기준으로 먼 것부터 정렬해 픽셀별로 합성합니다.</p><p>실제 Apple 타일과 항공사진은 사용하지 않았습니다. 건물의 창문은 별도의 면으로 만들었고, 스플랫은 학습 없이 절차적으로 배치했습니다. 중심 거리 정렬은 서로 교차하는 삼각형의 순서를 근사합니다.</p></div></details>
- <details><summary>Mac에서 실제 Flyover 화면을 돌려보려면?</summary><div><p>브라이언트 파크를 화면 중앙에 놓고 위성 지도의 3D 보기를 선택합니다. 나침반을 누른 채 좌우로 드래그하거나 <kbd>⌥</kbd>와 좌우 방향키를 함께 누릅니다. 트랙패드에서는 두 손가락으로 회전할 수 있습니다. 기울기는 오른쪽 슬라이더로 조절합니다.</p><p>기기와 지역에 따라 3D 지원 범위가 다릅니다. 웹에서 평면 지도가 열리면 Mac 지도 앱에서 ‘Bryant Park, New York’을 검색하세요. <a target="_blank" rel="noopener noreferrer" href="https://support.apple.com/ko-kr/guide/maps/mps36380d1ed/mac">Mac 지도 조작법</a> · <a target="_blank" rel="noopener noreferrer" href="https://developer.apple.com/kr/videos/play/wwdc2026/101/?time=967">WWDC26 시연 16분 07초</a></p></div></details>
+ <details><summary>Mac에서 실제 Flyover 화면을 돌려보려면?</summary><div><p>위성 지도에서 브라이언트 파크를 화면 중앙에 놓습니다. 오른쪽에 3D가 보이면 한 번 누르세요. 2D로 바뀌면 입체 화면입니다. 나침반을 누른 채 좌우로 드래그하거나 <kbd>⌥</kbd>와 좌우 방향키를 함께 누릅니다. 트랙패드에서는 두 손가락으로 회전할 수 있습니다. 기울기는 오른쪽 슬라이더로 조절합니다.</p><p>기기와 지역에 따라 3D 지원 범위가 다릅니다. 웹에서 평면 지도가 열리면 <a href="#places">장소 목록</a>의 좌표를 복사해 Mac 지도 앱에 붙여넣으세요. <a target="_blank" rel="noopener noreferrer" href="https://support.apple.com/ko-kr/guide/maps/mps36380d1ed/mac">Mac 지도 조작법</a> · <a target="_blank" rel="noopener noreferrer" href="https://developer.apple.com/kr/videos/play/wwdc2026/101/?time=967">WWDC26 시연 16분 07초</a></p></div></details>
  </section>
  <section id="research">
  <p class="kicker">Representations</p>
@@ -295,6 +445,7 @@ dialog{border:none;border-radius:20px;max-width:95%;width:450px}dialog input{dis
 </article></main>
 <footer><div class="wrap"><a class="logo" href="#demo"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cg%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22m18%2022%2015-3v5L18%2033%203%2024v-5z%22%20fill%3D%22%231756d8%22%20stroke%3D%22%231756d8%22%2F%3E%3Cpath%20d%3D%22m18%2015%2015-3v5L18%2026%203%2017v-5z%22%20fill%3D%22%234289ff%22%20stroke%3D%22%234289ff%22%2F%3E%3Cpath%20d%3D%22M18%202%2033%2010%2018%2019%203%2010z%22%20stroke%3D%22%2385b7ff%22%20fill%3D%22%2385b7ff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="26" height="26" alt="">Spatial Notes</a><span>독립 기술 해설 · 2026. 12. 21.</span><a href="#demo">3D 데모로 돌아가기</a></div></footer>
 <div id="notice" role="status" hidden></div><dialog id="copyDialog"><form method="dialog"><label>공유할 링크<input readonly id="linkUrl"></label><button class="btn">닫기</button></form></dialog>
+<dialog id="coordDialog"><form method="dialog"><label>Apple 지도에 붙여넣을 좌표<input id="coordValue" readonly></label><button class="btn">닫기</button></form></dialog>
 <script>
 'use strict';
 function buildDistrict(){
@@ -597,7 +748,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#menu'))navOpen(fals
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){navOpen(false);hint(false);if(big)setBig(false)}});
 let toastTimer;
 $('#share').onclick=async()=>{
- const url=new URL(location.href);url.hash='';url.search='';
+ const url=new URL(location.href);url.hash=location.hash==='#places'?'#places':'';url.search='';
  try{await navigator.clipboard.writeText(url.href);let n=$('#notice');n.textContent='링크를 복사했습니다.';n.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.hidden=true,2100)}
  catch{ $('#linkUrl').value=url.href;$('#copyDialog').showModal();$('#linkUrl').select() }
 };
@@ -636,4 +787,22 @@ const observer=new IntersectionObserver(items=>{
  })
 },{rootMargin:'350px'});
 observer.observe($('.depthCompare'));
+
+const filterButtons=$$('.spotFilters button'),spotRows=$$('.spotList .spot');
+filterButtons.forEach(button=>button.addEventListener('click',()=>{
+ const choice=button.dataset.focus;
+ filterButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ spotRows.forEach(row=>{row.hidden=choice!=='all'&&!row.dataset.category.split(' ').includes(choice)});
+}));
+$$('.coordCopy').forEach(button=>button.addEventListener('click',async()=>{
+ const coordinates=button.dataset.point;
+ try{
+  await navigator.clipboard.writeText(coordinates);
+  const n=$('#notice');n.textContent='좌표를 복사했습니다.';n.hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>{n.hidden=true},2100)
+ }catch{
+  $('#coordValue').value=coordinates;$('#coordDialog').showModal();$('#coordValue').select()
+ }
+}));
+
 </script></body></html>
