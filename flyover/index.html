@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Apple Maps Flyover의 도시 표현을 직접 회전해 보세요. 메시, 삼각형 스플랫, 깊이 합성의 차이를 설명하는 독립적인 기술 해설입니다.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4f8ff">
+<title>메시와 삼각형 스플랫 · Apple Maps Flyover | Spatial Notes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cg%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22m18%2022%2015-3v5L18%2033%203%2024v-5z%22%20fill%3D%22%231756d8%22%20stroke%3D%22%231756d8%22%2F%3E%3Cpath%20d%3D%22m18%2015%2015-3v5L18%2026%203%2017v-5z%22%20fill%3D%22%234289ff%22%20stroke%3D%22%234289ff%22%2F%3E%3Cpath%20d%3D%22M18%202%2033%2010%2018%2019%203%2010z%22%20stroke%3D%22%2385b7ff%22%20fill%3D%22%2385b7ff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#111f38;--blue:#225fe9;--muted:#52627a;--line:#dce4ee;--bar:76px;--bg:#f2f7ff}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.025em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{padding:0;letter-spacing:inherit;border:0;background:transparent;cursor:pointer;touch-action:manipulation}button,a{ -webkit-tap-highlight-color:transparent}button:disabled{opacity:.45;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #6099ff;outline-offset:3px}
+.wrap{width:min(89.5%,1360px);margin-inline:auto}
+.ico{vertical-align:middle;flex-shrink:0;width:1.25em;height:1.25em}
+.topBar{z-index:5;position:sticky;top:0;background:#ffffffef;backdrop-filter:blur(16px);border-bottom:1px solid #dce5f1}
+.headerRow,.logo,nav,.btn,.route,.instruments,.modes,.modes button,.depthrow,.depthrow label,.toolbar,.toolbar button,.hint,footer .wrap,.iconButton,.help{display:flex;align-items:center}
+.headerRow{height:calc(var(--bar) - 1px);justify-content:space-between;gap:18px}
+.logo{gap:10px;letter-spacing:-.055em;font-weight:730;font-size:1.35rem;white-space:nowrap}
+nav{align-self:stretch;gap:clamp(25px,3.5vw,54px);margin-right:4%}
+nav a{display:flex;align-items:center;font-size:1rem;font-weight:570;color:#56627a;border-bottom:3px solid transparent;padding-top:3px;white-space:nowrap}
+nav a:hover,nav a[aria-current]{color:var(--blue)}
+nav a[aria-current]{border-color:var(--blue);font-weight:700}
+.btn{justify-content:center;gap:9px;min-height:44px;padding:0 18px;border:1px solid #d6deeb;border-radius:12px;font-size:.947rem;font-weight:620;white-space:nowrap;transition:background .16s}
+.share{border-radius:50px}.share .ico{width:21px;height:21px}
+.share:hover{background:#f3f6fb}#menu{display:none}.mobile{display:none}
+#demo{isolation:isolate;position:relative;background:radial-gradient(ellipse at 74% 50%,#fff 0%,#eff6ff 49%,#f6f9ff 93%);overflow:hidden}
+#demo:before,#demo:after{content:'';position:absolute;z-index:-1;inset:0;pointer-events:none}
+#demo:before{background:linear-gradient(27deg,transparent 49.45%,#98bbe348 49.75%,#98bbe348 50.25%,transparent 50.55%),linear-gradient(-27deg,transparent 49.45%,#98bbe348 49.75%,#98bbe348 50.25%,transparent 50.55%);background-size:118px 60px;mask-image:radial-gradient(ellipse 47% 72% at 78% 67%,#000 12%,transparent 95%)}
+#demo:after{background:radial-gradient(ellipse 43% 50% at 79% 67%,#bfdcfa4f,transparent 100%)}
+.intro{display:grid;grid-template-columns:36.6% 63.4%;grid-template-rows:1fr auto;align-items:center;min-height:clamp(610px,47.3vw,745px);padding:clamp(34px,3vw,52px) 0;position:relative}
+.story,.controls{position:relative;z-index:2}
+.story{grid-row:1;align-self:end;padding-top:10px}
+.eyebrow,.kicker{text-transform:uppercase;display:flex;align-items:center;gap:.84em;font-weight:720;color:var(--blue);font-size:.875rem;letter-spacing:.15em}
+.eyebrow:before,.kicker:before{content:'';width:27px;height:2px;background:currentColor}
+h1{font-size:clamp(3.2rem,5.05vw,4.95rem);font-weight:785;letter-spacing:-.07em;line-height:1.14;margin:22px 0 20px;white-space:nowrap}
+h1 span{color:var(--blue)}
+.lead{font-size:clamp(1.06rem,1.31vw,1.26rem);line-height:1.73;letter-spacing:-.035em;color:#465872;font-weight:450;max-width:21em}
+.controls{grid-column:1;grid-row:2;align-self:start;margin:32px 0 clamp(25px,3.65vw,68px)}
+.modes{width:fit-content;gap:3px;padding:5px;border:1px solid #d4e0ed;border-radius:15px;background:#ffffffea;box-shadow:0 3px 8px #3157920a}
+.modes button{gap:8px;justify-content:center;white-space:nowrap;color:#4d5f77;font-size:1rem;font-weight:590;border-radius:11px;padding:0 clamp(13px,1.28vw,21px);height:46px}
+.modes button:hover,.toolbar button:hover,.iconButton:hover{background:#eef4ff}
+.modes button[aria-pressed=true]{background:var(--blue);color:white;box-shadow:0 3px 6px #165de52a}
+.depthrow{position:relative;gap:4px;margin-top:18px}
+.depthrow label{cursor:pointer;gap:10px;font-weight:590;font-size:.96rem;position:relative;min-height:36px}
+.depthrow input{position:absolute;width:40px;height:25px;opacity:0;cursor:pointer;margin:0}
+.switch{height:23px;width:40px;background:#a9b5c3;border-radius:22px;transition:.18s;background-clip:padding-box;padding:3px}
+.switch:after{content:"";display:block;height:17px;width:17px;background:white;box-shadow:0 1px 3px #22345635;border-radius:50%;transition:.18s}
+input:checked+.switch{background:var(--blue)}input:checked+.switch:after{transform:translateX(17px)}input:focus-visible+.switch{outline:2px solid #326efd;outline-offset:3px}
+.depthrow:has(:disabled) label{opacity:.55;cursor:default}
+.help{justify-content:center;color:#62728a;width:30px;height:30px}
+#depthText{position:absolute;bottom:40px;max-width:330px;background:#18294a;color:white;border-radius:12px;padding:14px 18px;line-height:1.65;box-shadow:0 7px 28px #12284d20;font-size:.94rem}
+#modeText{font-size:.94rem;line-height:1.6;color:#5a6c83;margin:5px 0 0;min-height:1.6em}
+#viewport{position:relative;align-self:stretch;grid-column:2;grid-row:1 / span 2;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.picture{position:relative;margin:-20px -3% 0 -2%;flex:1;min-height:0}
+#city{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;user-select:none;filter:drop-shadow(0 17px 12px #365d9024) drop-shadow(0 4px 3px #25446b10)}
+#city:active{cursor:grabbing}
+.marker{pointer-events:none;position:absolute;--tone:#2262ed;--len:clamp(56px,6.3vw,96px);opacity:1;transition:opacity .15s}
+.marker.out{opacity:0}
+.pin{position:absolute;width:13px;height:13px;border-radius:100%;background:var(--tone);border:2px solid white;box-shadow:0 0 0 5px #ffffff55,0 2px 5px #0e2c5333;transform:translate(-50%,-50%)}
+.tag{position:absolute;font-size:.9rem;font-weight:650;white-space:nowrap;background:#fffe;box-shadow:0 4px 16px #203c6114,0 0 0 1px #9aaccc40;display:flex;gap:8px;align-items:center;padding:9px 14px;border-radius:25px}
+.tag:before{content:'';width:8px;height:8px;background:var(--tone);border-radius:50%}
+.marker:before{content:'';position:absolute;left:0;top:0;transform-origin:0 50%;width:var(--len);height:1.5px;background:var(--tone);transform:rotate(207deg)}
+.meshTag .tag{right:calc(var(--len)*.79);bottom:calc(var(--len)*.445 - 17px)}
+.splatTag{--tone:#0c9666;--len:clamp(62px,8.2vw,133px)}
+.splatTag:before{transform:rotate(-72deg)}.splatTag .tag{left:calc(var(--len)*.3 - 66px);bottom:calc(var(--len)*.92)}
+.instruments{justify-content:space-between;gap:14px;margin:0 1.4% 0 6%}
+.hint{gap:7px;color:#4f6480;font-size:.9rem;font-weight:500}
+.toolbar{border:1px solid #d8e1ed;box-shadow:0 4px 13px #163d7010;border-radius:14px;padding:4px;background:#fffffff5;gap:2px}
+.toolbar button,.iconButton{justify-content:center;width:40px;height:39px;border-radius:10px}
+.toolbar button[aria-pressed=true]{color:var(--blue);background:#e9f1ff}
+.toolbar i{height:20px;width:1px;background:#dbe3ee;margin:0 3px}
+#spin .ico{width:17px;height:17px}
+[aria-pressed=false] .i-pause,[aria-pressed=true] .i-play,[aria-pressed=false] .i-close,[aria-pressed=true] .i-expand,[aria-expanded=false] .i-close,[aria-expanded=true] .i-menu{display:none}
+body.big{overflow:hidden}body.big #demo{isolation:auto;overflow:visible}
+body.big #viewport{position:fixed;z-index:11;inset:0;background:radial-gradient(ellipse at 50% 43%,white,#eaf3ff);padding:32px}
+body.big .picture{margin:0 0 16px}
+body.big .instruments{margin:0 0 0 auto}
+body.big .hint,body.big .controls #modeText{display:none}
+body.big .controls{position:fixed;bottom:29px;margin:0;left:32px;z-index:12;display:flex;align-items:center;gap:28px}
+body.big .depthrow{margin:0}
+.real{border-block:1px solid var(--line)}
+.route{gap:24px;padding-block:32px}
+.mapIcon{width:77px;flex-shrink:0}.mapIcon svg{display:block;width:100%}
+.route h2{font-size:1.33rem;line-height:1.4;letter-spacing:-.046em}
+.route p{margin:6px 0 0;color:var(--muted);font-size:1rem;line-height:1.6}
+.mapLink{margin-left:auto;color:#1e57da;border-color:#c5d8ff;padding:0 22px;min-height:48px;background:#f6f9ff}.mapLink:hover{background:#e5eeff}
+
+.article{max-width:870px;margin:auto;padding:0 28px 50px;line-height:1.85}
+.article section{padding:70px 0 66px;border-bottom:1px solid var(--line)}
+.article h2{font-size:clamp(1.78rem,3.5vw,2.46rem);letter-spacing:-.053em;line-height:1.33;margin:15px 0 24px}
+.article p:not(.kicker){font-size:1.11rem;letter-spacing:-.022em;color:#384b65;margin:15px 0}
+.article h3{font-size:1.55rem;letter-spacing:-.046em;line-height:1.5;margin:50px 0 12px}
+.article strong,.article b{color:var(--ink);font-weight:700}
+.article a{color:#1a56cd;text-decoration:underline;text-decoration-color:#adc6f6;text-underline-offset:.2em}
+.article a:hover{color:#00308b}
+.article .note,.ref,.article .sources p:not(.kicker),.article details p:not(.kicker){font-size:1rem!important}
+.ref{margin:17px 0 0;color:#75839a}
+.article .note{border-left:3px solid #77a2fe;padding-left:19px}
+.examples{margin:28px 0 24px;border-radius:22px;padding:23px 30px;background:#f3f7fe}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.three div{text-align:center;font-weight:650}
+.three canvas{display:block;aspect-ratio:1.55;width:100%}
+.examples label{display:flex;align-items:center;justify-content:center;gap:14px;margin:30px auto 6px;font-weight:550}
+.examples input{width:43%;accent-color:var(--blue)}
+.examples output{width:2.5em;color:var(--blue);font-variant-numeric:tabular-nums}
+figcaption{font-size:.91rem;color:#536683;text-align:center}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;position:relative;font-weight:650;font-size:1.075rem;padding:19px 34px 19px 0;line-height:1.6}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';font-weight:400;position:absolute;right:7px;top:11px;font-size:1.6rem;color:var(--blue)}
+details[open] summary:after{content:'−'}details div{padding:0 0 16px}
+details div p:first-child{margin-top:0!important}
+.formula{font-family:Georgia,serif;text-align:center;font-size:1.6rem!important;padding:12px;letter-spacing:.05em}
+.depthCompare{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0}
+.depthCompare canvas{width:100%;aspect-ratio:1.65;display:block;background:#f1f6fc;border-radius:18px;margin-bottom:10px}
+.depthCompare p{font-size:1rem!important;margin:0!important}
+table{width:100%;border-collapse:collapse;text-align:left;line-height:1.65;margin:28px 0 22px}
+caption{font-weight:660;font-size:1.1rem;text-align:left;margin-bottom:14px}
+thead{background:#f3f7ff}
+th,td{padding:17px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:25%;font-weight:650}th+th{width:75%}
+td{color:#354964}
+.article .sources{padding:42px 0 0;border:0}.sources h3{margin:0 0 8px;font-size:1.26rem}
+footer{background:#f5f8fc;border-top:1px solid var(--line)}
+footer .wrap{justify-content:space-between;gap:25px;flex-wrap:wrap;padding:34px 0;font-size:.94rem;color:#485c7a}
+footer .logo{font-size:1.15rem;color:var(--ink)}
+#notice{position:fixed;z-index:30;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 21px;border-radius:25px;white-space:nowrap;box-shadow:0 7px 35px #15274d26}
+dialog{border:none;border-radius:20px;max-width:95%;width:450px}dialog input{display:block;width:100%;font-size:1rem;padding:8px;margin:15px 0}
+@media(min-width:1650px){.controls{margin-bottom:77px}}
+@media(max-width:1130px){
+ .wrap{width:92%}.intro{grid-template-columns:39% 61%;min-height:580px}
+ .modes button{font-size:.94rem;padding:0 12px;gap:7px}
+ .controls{margin:24px 0 34px}.hint{font-size:.85rem}
+ .route{gap:18px}.route p{max-width:34em}.picture{margin:0 -4% 0 -2%}
+ .lead{font-size:1.05rem}.toolbar button{width:36px}
+ .intro{padding-block:24px}.tag{font-size:.84rem;padding:7px 12px}
+}
+@media(max-width:915px){
+ :root{--bar:66px}.intro{grid-template-columns:41% 59%;min-height:530px}
+ nav{gap:19px;margin:0}nav a{font-size:.94rem}
+ .logo{font-size:1.15rem;gap:7px}.logo img{width:27px;height:27px}.btn{padding:0 14px}
+ .lead{font-size:1rem}.wide{display:none}h1{font-size:clamp(2.7rem,5.8vw,3.3rem)}
+ .modes button{padding:0 10px;height:43px;font-size:.925rem}
+ .instruments{margin-left:2%;gap:4px}.desktop{display:none}.mobile{display:inline}
+ .route{padding-block:24px}.route h2{font-size:1.2rem}.mapIcon{width:62px}.mapLink{padding:0 14px}
+ .toolbar button{width:33px}.hint{gap:3px}.controls{margin-bottom:25px}
+ body.big .controls{bottom:90px;left:50%;transform:translateX(-50%);width:max-content}
+ body.big .picture{margin:0 0 80px}body.big .instruments{margin:auto}
+}
+@media(max-width:760px){
+ :root{--bar:62px}.wrap{width:90%}.headerRow{gap:9px}
+ .share{margin-left:auto;font-size:.89rem;min-height:39px;padding:0 12px;gap:6px}
+ #menu{display:flex;width:34px}#menu svg{width:23px;height:23px}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;padding:12px 5% 18px;background:white;box-shadow:0 12px 20px #18407b15;border-top:1px solid var(--line)}
+ nav.open{display:grid;grid-template-columns:1fr 1fr;gap:7px}nav a{border:0!important;border-radius:12px;padding:12px}nav a[aria-current]{background:#eef5ff}
+ .intro{display:flex;flex-direction:column;align-items:stretch;padding:32px 0 25px;min-height:0}
+ .story{align-self:stretch;padding-top:0}.eyebrow,.kicker{font-size:.795rem}
+ h1{font-size:clamp(2.05rem,8vw,3.25rem);margin:13px 0 12px;line-height:1.21}h1 br{display:none}h1 span:before{content:" "}.lead{max-width:32em;font-size:1rem;line-height:1.63}
+ #viewport{margin-top:10px}.picture{margin:0 -4.7%;height:clamp(245px,72vw,430px);flex:none}
+ .instruments{margin:0;justify-content:center;gap:20px}.toolbar button{height:36px;width:37px}.toolbar{border-radius:13px;padding:3px}
+ .marker{--len:8vw}.splatTag{--len:12vw}.tag{font-size:.78rem;gap:6px;padding:6px 9px}.pin{width:10px;height:10px}.splatTag .tag{left:calc(var(--len)*.3 - 55px)}
+ .meshTag .tag{bottom:calc(var(--len)*.445 - 13px)}
+ .controls{width:100%;margin:20px auto 0;display:flex;flex-direction:column;align-items:center}.modes{width:min(100%,400px)}.modes button{flex:1;gap:6px;min-width:0;padding:0;font-size:.94rem;height:44px}
+ .depthrow{margin-top:9px}#modeText{margin:0;font-size:.9rem;text-align:center}#depthText{left:50%;transform:translateX(-50%);width:280px}
+ .route{display:grid;grid-template-columns:55px 1fr;gap:10px 16px}.mapIcon{width:54px;align-self:start}.route p{font-size:.96rem}.mapLink{grid-column:2;width:fit-content;margin:3px 0;min-height:44px}
+ .article{padding:0 5% 42px}.article section{padding:44px 0}.article p:not(.kicker){font-size:1.04rem;line-height:1.8}
+ .article h3{font-size:1.32rem;margin-top:39px}
+ .three{gap:4px;font-size:.9rem}.examples{padding:19px 10px}.examples label{margin-top:20px;font-size:.95rem;gap:9px}.examples figcaption{padding:0 12px;font-size:.865rem}
+ .depthCompare{gap:12px}.depthCompare p{font-size:.92rem!important}.depthCompare canvas{border-radius:12px}
+ td,th{padding:13px 9px}th{width:29%}table{font-size:.965rem}table a{overflow-wrap:anywhere}
+ footer .wrap{gap:15px 10px}footer .wrap span{order:3;width:100%}
+ body.big #viewport{margin:0;padding:12px 8px 22px}body.big .picture{flex:1;min-height:0;margin:0 0 127px}
+ body.big .controls{bottom:78px;width:94%;flex-direction:column;gap:9px}
+}
+@media(max-width:410px){.hint{display:none}.headerRow{gap:4px}.logo{font-size:1.05rem}.modes button{font-size:.877rem}.tag{font-size:.75rem;padding:5px 7px}.splatTag .tag{left:calc(var(--len)*.3 - 61px)}.route h2{font-size:1.09rem}.share{font-size:.83rem;padding:0 9px}.share .ico{width:18px}}
+@media(max-height:540px) and (orientation:landscape){body.big .controls{bottom:8px;left:14px;transform:none;width:54%;flex-direction:row;gap:10px}body.big .controls .depthrow{flex-shrink:0;font-size:.85rem}body.big .controls .modes{width:270px}body.big .controls .modes .ico{display:none}body.big #viewport{padding:8px 10px 10px}body.big .picture{margin-bottom:5px}body.big .instruments{margin:0 0 0 auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+</style>
+
+
+</head>
+<body>
+<header class="topBar"><div class="wrap headerRow">
+ <a href="#demo" class="logo"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cg%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22m18%2022%2015-3v5L18%2033%203%2024v-5z%22%20fill%3D%22%231756d8%22%20stroke%3D%22%231756d8%22%2F%3E%3Cpath%20d%3D%22m18%2015%2015-3v5L18%2026%203%2017v-5z%22%20fill%3D%22%234289ff%22%20stroke%3D%22%234289ff%22%2F%3E%3Cpath%20d%3D%22M18%202%2033%2010%2018%2019%203%2010z%22%20stroke%3D%22%2385b7ff%22%20fill%3D%22%2385b7ff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="32" height="32">Spatial Notes</a>
+ <nav id="mainnav" aria-label="본문"><a href="#demo" aria-current="location">3D 데모</a><a href="#render">렌더링 원리</a><a href="#research">관련 연구</a><a href="#patent">특허 해설</a></nav>
+ <button id="share" class="btn share"><svg class="ico i-link" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 13 4-4m-7 2-2 2a4.25 4.25 0 0 0 6 6l3-3a4.25 4.25 0 0 0 .3-5.7M17 13l2-2a4.25 4.25 0 0 0-6-6l-3 3a4.25 4.25 0 0 0-.3 5.7"/></svg><span>링크 복사</span></button>
+ <button id="menu" class="iconButton" aria-label="목차" aria-controls="mainnav" aria-expanded="false"><svg class="ico i-menu" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ico i-close" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+</div></header>
+<main>
+<section id="demo">
+ <div class="wrap intro">
+  <div class="story">
+   <p class="eyebrow">Apple Maps Flyover</p>
+   <h1>메시와<br><span>삼각형 스플랫</span></h1>
+   <p class="lead">건물 외벽은 매끈하게, 나뭇잎 사이는 성기게.<br class="wide"> 두 가지 3D 표현이 하나의 도시를 그리는 과정을 살펴보세요.</p>
+  </div>
+  <div id="viewport">
+   <div class="picture">
+    <canvas id="city" tabindex="0" role="img" aria-label="회전 가능한 가상 도시 모형. 마우스 드래그 또는 방향키로 회전하고 더하기와 빼기 키로 확대와 축소, R 키로 시점을 복원합니다."></canvas>
+    <div class="marker meshTag"><span class="pin"></span><span class="tag">텍스처 메시</span></div>
+    <div class="marker splatTag"><span class="pin"></span><span class="tag">삼각형 스플랫</span></div>
+   </div>
+   <div class="instruments">
+    <span class="hint"><svg class="ico i-mouse" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg><span class="desktop">드래그로 회전 · 휠로 확대</span><span class="mobile">드래그로 회전</span></span>
+    <div class="toolbar">
+     <button id="spin" aria-label="자동 회전" title="자동 회전" aria-pressed="false"><svg class="ico i-play" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="m6 4 13 8-13 8z"/></svg><svg class="ico i-pause" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
+     <i></i>
+     <button id="less" aria-label="축소" title="축소"><svg class="ico i-minus" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button>
+     <button id="more" aria-label="확대" title="확대"><svg class="ico i-plus" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></button>
+     <i></i>
+     <button id="reset" aria-label="처음 시점" title="처음 시점"><svg class="ico i-home" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button>
+     <button id="expand" aria-label="크게 보기" title="크게 보기" aria-pressed="false"><svg class="ico i-expand" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg><svg class="ico i-close" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+   </div>
+  </div>
+  <div class="controls">
+   <div class="modes" role="group" aria-label="표시할 레이어">
+    <button aria-pressed="true"><svg class="ico i-layers" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>합성</button><button aria-pressed="false"><svg class="ico i-mesh" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M3 7l9 15 9-15"/></svg>메시만</button><button aria-pressed="false"><svg class="ico i-scatter" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 14 5-9 4 8zm8 5 7-8 3 9zM14 3l6 1-4 5z"/></svg>스플랫만</button>
+   </div>
+   <div class="depthrow">
+    <label><input type="checkbox" id="depth" role="switch" checked><span class="switch"></span>메시 깊이 검사</label>
+    <button class="help" id="aboutDepth" aria-label="깊이 검사 설명" aria-expanded="false" aria-controls="depthText"><svg class="ico i-info" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg></button>
+    <div id="depthText" hidden>깊이 검사를 끄면 건물 뒤에 있는 나뭇잎도 앞에 겹쳐 보여요. 합성 모드에서 비교해 보세요.</div>
+   </div>
+   <p id="modeText" aria-live="polite">건물에 가려진 잎은 보이지 않습니다.</p>
+  </div>
+ </div>
+</section>
+<aside class="real"><div class="wrap route">
+ <div class="mapIcon" aria-hidden="true"><svg viewBox="0 0 80 64" fill="none"><path d="M4 22 28 14 50 22 74 14V52L50 60 28 52 4 60Z" fill="#c3e1ff"/><path d="M4 22 28 14V52L4 60z" fill="#d6ebff"/><path d="M28 14 50 22V60L28 52Z" fill="#aecdf0"/><path d="M6 26 24 20 19 37 6 42ZM51 39 74 31V44L51 52Z" fill="#7ace8b"/><path d="m4 48 24-8 22 8 24-8M18 18l-5 39M28 23l22 8 24-8M61 18l4 37" stroke="#fff" stroke-width="3"/><path d="M53 16c0 9-14 24-14 24S25 25 25 16a14 14 0 0 1 28 0z" fill="#2465f5"/><circle cx="39" cy="16" r="5.2" fill="#fff"/></svg></div>
+ <div><h2>뉴욕 브라이언트 파크에서 비교하기</h2><p>위 모형은 원리 설명용입니다. 실제 지도에서는 공원 가장자리의 나무와 건물이 겹치는 지점을 돌려보세요.</p></div>
+ <a class="btn mapLink" href="https://maps.apple.com/frame?map=satellite&amp;center=40.7536,-73.9836&amp;heading=105&amp;pitch=52&amp;distance=650" target="_blank" rel="noopener noreferrer"><svg class="ico i-map" fill="none" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 5.7 6-2.7 7 2.7 6-2.7v15l-6 2.7-7-2.7-6 2.7zm6-2.7v15m7-12.3v15"/></svg>Apple 지도에서 열기</a>
+</div></aside>
+<article class="article">
+ <section id="render">
+ <p class="kicker">Rendering</p>
+ <h2>건물과 나무를 다르게 그리는 이유</h2>
+ <p>건물 벽은 한 장의 표면으로 이어져 있습니다. 반면 나무는 보는 방향에 따라 잎 사이로 하늘이나 뒤쪽 벽이 드러납니다. 나무 겉면을 불투명한 메시로 감싸면 이 틈까지 막혀서, 멀쩡하던 나무가 가까이서 보면 한 덩어리처럼 보입니다.</p>
+ <p>외부 연구자들이 분석한 일부 신형 Flyover 타일(R3D v2)에는 두 종류의 삼각형이 들어 있습니다. <strong>텍스처 메시</strong>는 삼각형을 서로 연결해 표면을 만들고 UV 좌표로 사진의 색을 읽습니다. 수관 등에서는 <strong>삼각형 스플랫</strong>을 따로 배치합니다. 각 스플랫이 세 꼭짓점을 독립적으로 가지므로 서로 연결되지 않은 삼각형 집합, 즉 <em>triangle soup</em>으로 잎 사이의 빈틈을 표현할 수 있습니다.</p>
+ <div class="ref"><a target="_blank" rel="noopener noreferrer" href="https://pkg.go.dev/github.com/Henkek221/orbis">분석 지역과 타일 형식</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/Anson10124/flyover-decoder#the-output">타일 디코더</a> · <a target="_blank" rel="noopener noreferrer" href="https://pkg.go.dev/github.com/Henkek221/orbis@v0.2.1/pkg/fly/r3d#Splat">스플랫 데이터 구조</a></div>
+ <h3>삼각형이 어떻게 부드러워질까?</h3>
+ <p>삼각형 중심은 진하게, 변으로 갈수록 투명하게 그리면 윤곽이 부드러워집니다. 아래에서 경계 지수를 높여 삼각형 안에 색이 남는 범위가 어떻게 달라지는지 비교해 보세요.</p>
+ <figure class="examples">
+  <div class="three"><div><canvas aria-label="내부가 균일한 삼각형" role="img"></canvas>불투명 삼각형</div><div><canvas aria-label="중심에서 가장 진한 반투명 삼각형" role="img"></canvas>삼각형 스플랫</div><div><canvas aria-label="중심에서 멀어질수록 불투명도가 줄어드는 타원형" role="img"></canvas>가우시안 투영</div></div>
+  <label for="exponent">경계 지수 γ <input type="range" min=".25" max="6" step=".25" value="2" id="exponent"><output for="exponent">2.00</output></label>
+  <figcaption>세 표현의 최대 불투명도는 1입니다. 지수는 가운데 예시에만 적용됩니다.</figcaption>
+ </figure>
+ <details><summary>무게중심 좌표와 불투명도 수식</summary>
+ <div><p class="formula">α = a (27 b₀ b₁ b₂)<sup>γ</sup></p>
+ <p>점의 무게중심 좌표 b₀, b₁, b₂의 합은 1입니다. 중심에서는 세 값이 모두 ⅓이라 불투명도가 a가 되고, 어느 변에서든 좌표 하나가 0이 되므로 완전히 투명해집니다. 이 식은 <a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/US20260195972A1/en#description">Apple 공개출원 Fig. 2</a>의 예시입니다. <a target="_blank" rel="noopener noreferrer" href="https://github.com/nmt3325/apple-maps-r3d-research/blob/main/research/ios27-metal-splat-20261014/README.md">외부 Metal 셰이더 분석</a>에서도 세 좌표의 곱을 이용한 형태가 관찰됐습니다. 실제 앱의 실행 상수는 확인되지 않았습니다.</p></div></details>
+ <h3>건물 뒤의 나뭇잎은 어떻게 가릴까?</h3>
+ <p>먼저 불투명 메시를 그리면서 각 픽셀에 가장 가까운 표면의 깊이를 기록합니다. 스플랫을 그릴 때는 같은 픽셀의 메시보다 뒤에 있는 부분을 제외합니다. 한 장의 삼각형도 일부만 벽에 가려질 수 있습니다.</p>
+ <div class="depthCompare"><div><canvas aria-label="깊이 검사로 건물에 가려진 잎을 제외한 모형" role="img"></canvas><b>깊이 검사 켬</b><p>뒤쪽 잎이 벽에 가려집니다.</p></div><div><canvas aria-label="건물 외벽을 뚫고 보이는 나뭇잎" role="img"></canvas><b>깊이 검사 끔</b><p>건물 뒤의 잎까지 벽 위에 섞입니다.</p></div></div>
+ <details><summary>이 데모의 렌더러는 어떻게 동작할까?</summary><div><p>브라우저에서 직접 계산하는 소프트웨어 렌더러입니다. 건물과 지면에는 삼각형 면마다 색을 지정하고, 수관에는 독립된 반투명 삼각형 20,240개를 배치했습니다. 시점을 바꾸면 꼭짓점을 다시 투영하고, 스플랫 중심의 깊이를 기준으로 먼 것부터 정렬해 픽셀별로 합성합니다.</p><p>실제 Apple 타일과 항공사진은 사용하지 않았습니다. 건물의 창문은 별도의 면으로 만들었고, 스플랫은 학습 없이 절차적으로 배치했습니다. 중심 거리 정렬은 서로 교차하는 삼각형의 순서를 근사합니다.</p></div></details>
+ <details><summary>Mac에서 실제 Flyover 화면을 돌려보려면?</summary><div><p>브라이언트 파크를 화면 중앙에 놓고 위성 지도의 3D 보기를 선택합니다. 나침반을 누른 채 좌우로 드래그하거나 <kbd>⌥</kbd>와 좌우 방향키를 함께 누릅니다. 트랙패드에서는 두 손가락으로 회전할 수 있습니다. 기울기는 오른쪽 슬라이더로 조절합니다.</p><p>기기와 지역에 따라 3D 지원 범위가 다릅니다. 웹에서 평면 지도가 열리면 Mac 지도 앱에서 ‘Bryant Park, New York’을 검색하세요. <a target="_blank" rel="noopener noreferrer" href="https://support.apple.com/ko-kr/guide/maps/mps36380d1ed/mac">Mac 지도 조작법</a> · <a target="_blank" rel="noopener noreferrer" href="https://developer.apple.com/kr/videos/play/wwdc2026/101/?time=967">WWDC26 시연 16분 07초</a></p></div></details>
+ </section>
+ <section id="research">
+ <p class="kicker">Representations</p>
+ <h2>3D Gaussian Splatting도 쓰일까?</h2>
+ <p>분석된 배포 타일의 스플랫은 <strong>꼭짓점 세 개를 가진 삼각형</strong>입니다. <a target="_blank" rel="noopener noreferrer" href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">표준 3DGS</a>는 중심과 3차원 공분산으로 타원체를 정의하고 이를 화면에 투영합니다. 둘 다 작은 반투명 요소를 겹쳐서 그리기 때문에 영상만 보고 구별하기는 어렵습니다.</p>
+ <p>외부 도구에는 삼각형을 <a target="_blank" rel="noopener noreferrer" href="https://pkg.go.dev/github.com/Henkek221/orbis@v0.2.1/pkg/fly/r3d#Splat.Gaussian">Gaussian으로 근사 변환하는 기능</a>도 있습니다. 변환 결과로 원본 형식을 추정할 수는 없습니다. Apple이 제작 과정 중간에 3DGS를 사용했는지, 메시를 먼저 고정한 뒤 스플랫을 최적화했는지는 공개 자료로 확인되지 않습니다.</p>
+ <h3>시점에 따라 색이 달라지는 이유</h3>
+ <p>카메라가 움직이면 반사광의 위치와 잎 사이로 보이는 배경이 달라집니다. 이를 보고 삼각형마다 방향별 텍스처를 학습했다고 결론 내리기는 어렵습니다. 공개 분석에서 스플랫 하나에 보고된 외관 값은 RGB 3개, 불투명도 1개, 압축 법선 2개, 거칠기와 정반사 가중치 각 1개입니다. 채널의 세부 의미와 실제 앱에서의 사용 조건에는 불확실성이 남습니다.</p>
+ <table><caption>표현별로 색과 시선 방향을 다루는 방법</caption><thead><tr><th>표현</th><th>색을 계산하는 방법</th></tr></thead><tbody>
+ <tr><th>Flyover<br>R3D v2</th><td>분석된 스플랫에는 기본색과 재질 속성이 있습니다. 스플랫 전용 UV나 고차 구면조화함수(SH) 계수는 확인되지 않았습니다.</td></tr>
+ <tr><th><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2605.26115v1">TriSplat</a></th><td>소수의 입력 영상으로 삼각형을 예측합니다. 논문 설정의 0차 SH는 방향에 따라 색이 달라지지 않습니다.</td></tr>
+ <tr><th><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2505.19175v1">Triangle Splatting</a></th><td>삼각형마다 3차 SH를 학습합니다. 같은 삼각형도 시선 방향에 따라 다른 색으로 그릴 수 있습니다.</td></tr>
+ <tr><th><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2603.27151v1">DiffSoup</a></th><td>삼각형 내부 위치별 특징 텍스처와 시선 방향을 신경망에 넣어 픽셀의 색을 계산합니다.</td></tr>
+ </tbody></table>
+ <p class="note">위 연구는 색 표현의 차이를 설명하는 비교 사례입니다. Apple이 각 논문의 기법을 채택했다는 근거로 해석할 수 없습니다.</p>
+ </section>
+ <section id="patent">
+ <p class="kicker">Patent notes</p>
+ <h2>Apple 공개출원은 어디까지 다룰까?</h2>
+ <p>Apple의 <a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/US20260195972A1/en">US20260195972A1</a>은 2026년 7월 9일 공개된 미국 특허출원입니다. 2026년 12월 21일 기준 공개 데이터베이스에서 계류 중으로 표시됩니다. 심사 과정에서 청구항이 달라질 수 있습니다.</p>
+ <h3>명세서가 보여주는 예시</h3>
+ <p>여러 시점에서 촬영한 사진이나 점군으로 삼각형을 초기화합니다. 렌더링 결과를 사진과 비교하면서 꼭짓점, 색, 불투명도를 조정합니다. <a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/US20260195972A1/en#description">그림 3A와 3B</a>는 메시 깊이를 활용해 독립된 삼각형을 합성하는 예를 보여줍니다. 제작 순서와 앱에서 그리는 순서는 서로 다른 문제입니다.</p>
+ <h3>독립항에 공통으로 들어간 조건</h3>
+ <p><a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/US20260195972A1/en#claims">독립항 1·10·17</a>은 여러 삼각형을 만들고 가상 화면의 위치와 방향을 정한 뒤, 시야와 겹치는 삼각형들을 <strong>가상 화면에서 각 삼각형까지의 거리로 정렬</strong>해 픽셀 값을 계산합니다. 픽셀 깊이를 비교하는 Z 검사와 삼각형 집합을 정렬하는 연산을 구분해야 합니다.</p>
+ <table><caption>공개된 독립항의 차이</caption><thead><tr><th>독립항</th><th>화면 분할과 합성 조건</th></tr></thead><tbody>
+ <tr><th>1항 · 방법</th><td>삼각형별 색과 복수의 불투명도를 사용해 정렬한 삼각형의 색을 혼합합니다. 화면 타일 분할은 명시하지 않습니다.</td></tr>
+ <tr><th>10항 · 장치</th><td>화면을 여러 타일로 나누고, 1항과 같은 색과 불투명도 요건 및 혼합 연산을 포함합니다.</td></tr>
+ <tr><th>17항 · 저장매체</th><td>화면 타일과 하나 이상의 시각 속성을 이용합니다. 복수 불투명도와 색 혼합은 종속항 18에서 추가됩니다.</td></tr>
+ </tbody></table>
+ <p>무게중심 좌표에 따른 불투명도는 3항, 시점에 따른 색은 4항, 8×8 픽셀 타일은 14항에 등장합니다. 특정 수목에만 적용하거나 메시를 먼저 학습하는 것은 세 독립항의 공통 요건에 포함되지 않습니다.</p>
+ <details><summary>Gaussian 스플랫의 가시성 판단과는 어떤 차이가 있을까?</summary><div><p>Apple의 별도 공개출원 <a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/US20260094348A1/en#claims">US20260094348A1</a>은 관찰 조건에 따라 일부 스플랫을 선택해 그리는 방법을 다룹니다. 시야, 가림, 시선 방향과 관련된 예가 각각 6·8·9항에 나옵니다. <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/html/2308.04079v1#S6">2023년 3DGS 논문 6절</a>에도 시야 밖의 Gaussian을 거르는 과정이 설명되어 있습니다. 이 비교만으로 출원의 유효성을 판단할 수는 없습니다.</p></div></details>
+ <p class="note">공개 문헌에 기반한 기술 해설입니다. 실제 제품의 구현, 최종 권리 범위나 침해 여부에 대한 판단은 포함하지 않습니다.</p>
+ </section>
+ <section class="sources"><h3>자료를 읽는 기준</h3><p><a target="_blank" rel="noopener noreferrer" href="https://www.apple.com/kr/os/macos/">Apple 제품 소개</a>와 <a target="_blank" rel="noopener noreferrer" href="https://developer.apple.com/kr/videos/play/wwdc2026/101/?time=967">WWDC26 시연</a>은 사용자에게 보이는 기능을 설명합니다. 타일과 셰이더의 세부 사항은 외부 분석이 다룬 일부 지역과 버전에 한정됩니다. 공개출원은 가능한 구현과 청구 내용을 보여줍니다.</p></section>
+</article></main>
+<footer><div class="wrap"><a class="logo" href="#demo"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cg%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22m18%2022%2015-3v5L18%2033%203%2024v-5z%22%20fill%3D%22%231756d8%22%20stroke%3D%22%231756d8%22%2F%3E%3Cpath%20d%3D%22m18%2015%2015-3v5L18%2026%203%2017v-5z%22%20fill%3D%22%234289ff%22%20stroke%3D%22%234289ff%22%2F%3E%3Cpath%20d%3D%22M18%202%2033%2010%2018%2019%203%2010z%22%20stroke%3D%22%2385b7ff%22%20fill%3D%22%2385b7ff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="26" height="26" alt="">Spatial Notes</a><span>독립 기술 해설 · 2026. 12. 21.</span><a href="#demo">3D 데모로 돌아가기</a></div></footer>
+<div id="notice" role="status" hidden></div><dialog id="copyDialog"><form method="dialog"><label>공유할 링크<input readonly id="linkUrl"></label><button class="btn">닫기</button></form></dialog>
+<script>
+'use strict';
+function buildDistrict(){
+ const mesh=[],splat=[],shade=[],C={},rgb=v=>typeof v==='string'?(C[v]||=v.match(/../g).map(c=>parseInt(c,16))):v;
+ const mix=(a,b,t)=>rgb(a).map((v,i)=>v+(rgb(b)[i]-v)*t);
+ let seed=92031;
+ const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+ const select=xs=>xs[Math.floor(rand()*xs.length)];
+ function quad(a,b,c,d,t){mesh.push([a,b,c,rgb(t)],[a,c,d,rgb(t)])}
+ const plane=(x,y,X,Y,z,t)=>quad([x,y,z],[X,y,z],[X,Y,z],[x,Y,z],t);
+ const front=(x,X,y,z,Z,t)=>quad([x,y,z],[X,y,z],[X,y,Z],[x,y,Z],t);
+ const side=(y,Y,x,z,Z,t)=>quad([x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z],t);
+ function box(x,y,X,Y,z,Z,t,wall,end){
+   let a=wall||mix(t,'71859d',.14),b=end||mix(a,'425b80',.26);
+   plane(x,y,X,Y,Z,t);front(x,X,Y,z,Z,a);front(x,X,y,z,Z,mix(a,'627da1',.16));
+   side(y,Y,X,z,Z,b);side(y,Y,x,z,Z,mix(a,'537998',.10));
+ }
+ function rail(x,y,X,Y,z,Z,d,t){
+   box(x,y,X,y+d,z,Z,t);box(x,Y-d,X,Y,z,Z,t);
+   box(x,y+d,x+d,Y-d,z,Z,t);box(X-d,y+d,X,Y-d,z,Z,t);
+ }
+ function disk(x,y,z,rx,ry,t,n=14){
+   for(let i=0;i<n;i++){let phi=i*6.283185/n,a=phi+6.283185/n;
+    mesh.push([[x,y,z],[x+Math.cos(phi)*rx,y+Math.sin(phi)*ry,z],[x+Math.cos(a)*rx,y+Math.sin(a)*ry,z],rgb(t)])}
+ }
+ function rod(a,b,r,t){
+   const [x,y,z]=a,[X,Y,Z]=b;
+   quad([x-r,y,z],[x+r,y,z],[X+r,Y,Z],[X-r,Y,Z],t)
+ }
+ function building(x,y,X,Y,N,M,K,kind){
+   const H=.745,Z=N*H+.28;
+   const wall=['f3f4ed','e8e8e1','e4ab84','f8f4e9'][kind],edge=['f6f5ee','e4eee9','efd7ba','ffffff'][kind];
+   const blue=['245578','376673','374f64','4f7290'][kind],sky=['88caef','9fdad8','a9cdde','a5c9ea'][kind];
+   const band=kind===2?.20:.085;
+   box(x,y,X,Y,0,Z,edge,wall);
+   for(let n=0;n<N;n++){
+    let z=.155+n*H,ratio=n/N;
+    for(const [len,m,yaxis,offset,sgn] of [[X-x,M,false,Y,1],[X-x,M,false,y,-1],[Y-y,K,true,X,1],[Y-y,K,true,x,-1]]){
+      let start=yaxis?y:x;
+      function face(a,b,d,f,g,t){
+       let color=yaxis?mix(t,sgn>0?'253e66':'7797b9',sgn>0?.3:.12):sgn===1?t:mix(t,'526e89',.19);
+       if(yaxis)side(a,b,offset+d*sgn,f,g,color);else front(a,b,offset+d*sgn,f,g,color)
+      }
+      face(start,start+len,.003,z,z+H,wall);
+      for(let i=0;i<m;i++){
+       let a=start+len*i/m+band*.46,b=start+len*(i+1)/m-band*.46;
+       let l=z+band*.65,h=z+H-band*.6;
+       const tint=Math.min(.97,.25+.48*ratio+.22*rand()+.13*Math.sin(i*.75+n*.3)-(rand()<.13?.3:0));
+       face(a,b,.009,l,h,'355165');
+       let glass=mix(blue,sky,tint);
+       face(a+.018,b-.018,.014,l+.015,h-.036,glass);
+       face(a+.018,b-.018,.018,h-.13,h-.038,mix(glass,'ffffff',.19));
+       if(kind!==2)face(a+.018,b-.018,.018,l+.019,l+.095,mix(glass,'153653',.23));
+       if((kind===1||kind===2)&&i%2===0)face((a+b)/2-.012,(a+b)/2+.012,.021,l,h,'617787');
+       if(n===0&&i%3===0)face(a+.02,b-.02,.023,l+.06,l+.36,'416781');
+      }
+    }
+    if(kind!==2||n===0||n===N-1)box(x-.063,y-.063,X+.063,Y+.063,z+H-.041,z+H+.046,edge,edge);
+   }
+   if(kind===0||kind===3){
+    for(let i=0;i<=M;i+=kind===0?3:2){
+     let a=x+(X-x)*i/M;
+     for(const f of [Y+.05,y-.05])box(a-.042,f-.048,a+.042,f+.048,.1,Z,'f4f4ec');
+    }
+   }
+   plane(x+.06,y+.06,X-.06,Y-.06,Z+.004,'c3cdd3');
+   rail(x-.045,y-.045,X+.045,Y+.045,Z,Z+.127,.094,'fbfaf2');
+   const ww=(X-x)*.42,hh=(Y-y)*.37;
+   box(x+.3,y+.29,x+ww,y+hh,Z+.007,Z+.42,'e6e9e9','c4cfd4');
+   box(x+.245,y+.24,x+ww+.04,y+hh+.04,Z+.41,Z+.485,'f9f7f1');
+   for(let n=0;n<3;n++){
+    let v=x+.25+n*.396;
+    box(v,Y-.807,v+.345,Y-.39,Z+.01,Z+.19,'e5e8e5');
+    disk(v+.17,Y-.599,Z+.196,.139,.139,'758b9b',12);
+    disk(v+.17,Y-.599,Z+.202,.056,.056,'b5c6cf',8);
+   }
+   for(let q=0;q<3;q++)for(let r=0;r<2;r++){
+     let a=X-.27-(q+1)*.344,b=Y-.36-(r+1)*.55;
+     box(a,b,a+.31,b+.51,Z+.02,Z+.12,'577991');
+     plane(a+.136,b,a+.15,b+.51,Z+.127,'a9bfd0')
+   }
+   let mid=(x+X)/2;
+   box(mid-.64,Y+.021,mid+.64,Y+.15,.02,.75,'364c64');
+   front(mid-.24,mid+.24,Y+.155,.08,.72,'81b9ce');
+   front(mid-.015,mid+.015,Y+.157,.08,.72,'c5d7da');
+   box(mid-.83,Y+.01,mid+.83,Y+.58,.765,.85,kind===2?'2a727e':'e8ebed');
+ }
+ // A 3D street block with two intersecting streets, paved sidewalks and planted areas.
+ box(-7.53,-5.65,7.53,5.65,-.58,-.48,'b9c9d7','c2cdd9','91aac3');
+ box(-7.58,-5.7,7.58,5.7,-.48,-.09,'e6ebef','e3eaf1','ccd8e6');
+ box(-7.58,-5.7,7.58,5.7,-.09,0,'d8dadd','becbd2');
+ const road='738394',paint='f8faf3';
+ plane(-7.58,2.10,7.58,4.18,.006,road);plane(-6.97,-5.7,-5.14,5.7,.009,road);
+ for(let i=0;i<11;i++)plane(-4.5+i*1.12,3.115,-3.9+i*1.12,3.162,.017,paint)
+ for(let i=0;i<7;i++)plane(-6.08,-5.45+i*1.055,-6.038,-4.88+i*1.055,.018,paint)
+ for(const y of [2.226,4.032])plane(-5.09,y,7.58,y+.031,.022,paint);
+ for(const x of [-6.84,-5.29])plane(x,-5.7,x+.03,2.075,.021,paint);
+ for(let n=0;n<8;n++){
+  for(const x of [-4.96,3.53])plane(x,2.29+n*.22,x+.58,2.394+n*.22,.027,paint)
+  plane(-6.85+n*.22,1.43,-6.74+n*.22,2,.028,paint)
+ }
+ for(const [x,y,X,Y] of [[-5.14,-5.7,7.58,2.10],[-5.14,4.18,7.58,5.7],[-7.58,-5.7,-6.97,2.10],[-7.58,4.18,-6.97,5.7]]){
+   box(x,y,X,Y,.012,.07,'e5e4de','ebefef');
+   for(let i=x+.68;i<X;i+=.68)plane(i-.012,y,i,Y,.075,'ced2d0');
+   for(let j=y+.62;j<Y;j+=.62)plane(x,j-.012,X,j,.076,'d1d4d3')
+ }
+ function lawn(x,y,X,Y){
+   box(x-.057,y-.057,X+.057,Y+.057,.077,.155,'f2f3ea');
+   plane(x,y,X,Y,.16,'8cbb67');
+   for(let i=0;i<28;i++){
+     let a=x+rand()*(X-x-.1),b=y+rand()*(Y-y-.12);
+     plane(a,b,a+.098,b+.109,.168,select(['a8c978','9ac568','88b85e']))
+   }
+ }
+ lawn(-4.96,-5.46,7.33,-4.18);lawn(5.81,-3.95,7.31,1.83);
+ lawn(-4.69,4.81,-1.45,5.56);lawn(.03,4.75,2.93,5.56);lawn(4.62,4.8,7.22,5.56);
+ lawn(2.74,-.48,5.33,1.01);
+ building(-4.22,-3.48,-.6,.36,7,9,8,0);
+ building(-.38,-2.89,2.16,.44,3,6,7,1);
+ building(2.54,-3.76,5.51,-.95,4,6,6,2);
+ function car(x,y,t,turn=0){
+   function part(a,b,A,B,z,Z,col){if(turn)box(x+b,y+a,x+B,y+A,z,Z,col);else box(x+a,y+b,x+A,y+B,z,Z,col)}
+   part(-.37,-.185,.37,.185,.023,.15,'243747');part(-.45,-.19,.45,.19,.089,.226,t);
+   part(-.285,-.177,.223,.177,.22,.327,'365468');part(-.182,-.164,.133,.164,.322,.356,t);
+   for(const a of [-.315,.247])for(const b of [-.199,.177])part(a,b,a+.09,b+.025,.035,.157,'20394f');
+   for(const b of [-.15,.07])part(.443,b,.456,b+.084,.15,.204,'fdf6dc');
+ }
+ car(-2.78,2.62,'dee8ea');car(.67,3.65,'357cc7');car(5.88,2.65,'faf7e9');car(-5.59,-1.42,'e8f3f5',1);car(-6.46,-3.88,'ecb257',1);
+ function bench(x,y){
+   box(x-.37,y-.106,x+.37,y+.106,.191,.242,'ab7448');box(x-.37,y+.085,x+.37,y+.128,.24,.388,'dba773');
+   for(const f of [-.27,.23])box(x+f,y-.079,x+.052+f,y+.079,.064,.2,'3b5364')
+ }
+ bench(-.91,4.79);bench(4.15,4.89);bench(4.15,1.26);
+ for(let [x,y,d] of [[-4.3,1.9,1],[2,1.9,1],[6.77,1.9,1],[-2.28,4.37,-1],[3.2,4.35,-1]]){
+   box(x-.027,y-.027,x+.027,y+.027,.08,1.19,'445c6c');
+   box(x-.046,y+Math.min(-.05,d*.365),x+.046,y+Math.max(.05,d*.365),1.16,1.211,'546f80');
+   box(x-.06,y+d*.34-.12,x+.06,y+d*.34+.12,1.13,1.217,'9cb1b8')
+ }
+
+ const trees=[[-4.69,-3.57,.78],[-4.65,-1.56,.65],[-4.52,1.02,.68],[-3.51,1.42,.49],[-1.13,1.26,.73],[.07,1.32,.49],[2.49,1.03,.75],[3.41,.2,.76],[4.98,.16,.9],[6.46,-.45,1.22],[6.43,-2.68,.95],[6.61,-4.54,.89],[-3.3,-4.71,.95],[-.49,-4.64,1.13],[1.28,-4.82,1.02],[4.56,-4.77,.73],[-4.15,5.1,.66],[-2.73,5.11,.64],[.76,5.16,.65],[2.11,5.15,.62],[5.36,5.19,.8],[6.74,5.08,.58]];
+ for(const [x,y,k] of trees){
+   if(y>1&&y<2||x< -4.55){box(x-.315*k,y-.315*k,x+.315*k,y+.315*k,.082,.135,'b4bca5');disk(x,y,.139,k*.28,k*.28,'837d61')}
+   box(x-.058*k,y-.058*k,x+.058*k,y+.058*k,.11,1.94*k,'876244','755741');
+   for(let j of [-1,1]){
+    rod([x,y,k*.82],[x+.43*k*j,y+.13*j,k*1.63],.032*k,'775845');
+    rod([x,y,k*.98],[x+.18*j*k,y-.42*k*j,k*1.71],.032*k,'72543b')
+   }
+   let spring=rand(),green=mix('217450','78a733',spring);
+   for(let i=0;i<10;i++){
+    const p=i*2.4,hr=.61*Math.sqrt(i/10),cx=Math.cos(p)*hr,cy=Math.sin(p)*hr,cz=2.55-1.34*hr+.26*(rand()-.5);
+    shade.push([x+k*cx,y+k*cy,k*cz,.413*k]);
+    for(let q=0;q<92;q++){
+     let a=rand()*6.283,b=rand()*2-1,r=.478*Math.cbrt(rand()),h=Math.sqrt(1-b*b)*r;
+     let dx=cx+h*Math.cos(a),dy=cy+h*Math.sin(a),dz=cz+r*b;
+     const X=x+k*dx,Y=y+k*dy,Z=k*dz,v=rand()*6.28,R=(.182+.207*rand())*k;
+     const phi=q*2.39996+i*.392,cp=Math.cos(phi),sp=Math.sin(phi),tilt=.5+.49*Math.sin(q*1.89+i),ct=Math.sqrt(1-tilt*tilt);
+     const corner=j=>{let w=v+j*2.0944,u=R*Math.cos(w),l=R*Math.sin(w);return [X+u*cp-l*tilt*sp,Y+u*sp+l*tilt*cp,Z+ct*l]};
+     let light=Math.min(1,Math.max(0,.38*(dz-1.42)-.34*dx+.16*dy+rand()*.54-.15));
+     const tint=light<.45?mix('114936',green,light/.45):mix(green,mix('8bc750','c2d956',spring),(light-.45)/.55);
+     splat.push([corner(0),corner(1),corner(2),tint,[X,Y,Z]])
+    }
+   }
+ }
+ return {mesh,splat,shade}
+}
+function cityRenderer(){
+ const {mesh,splat,shade}=buildDistrict(),N=1024,map=new Float32Array(N*N).fill(-5),R=N/21;
+ const sun=p=>[(p[0]+.58*p[2])*R+N*.43,(p[1]-.29*p[2])*R+N*.55,p[2]];
+ let w=N,h=N,pixels,depth=map;
+ function raster(A,B,C,col,alpha,ignore){
+   const x0=A[0],y0=A[1],x1=B[0],y1=B[1],x2=C[0],y2=C[1];
+   const den=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2);if(Math.abs(den)<.001)return;
+   const l=Math.max(0,Math.floor(Math.min(x0,x1,x2))),r=Math.min(w-1,Math.ceil(Math.max(x0,x1,x2))),top=Math.max(0,Math.floor(Math.min(y0,y1,y2))),btm=Math.min(h-1,Math.ceil(Math.max(y0,y1,y2)));
+   const au=(y1-y2)/den,av=(x2-x1)/den,bu=(y2-y0)/den,bv=(x0-x2)/den;
+   for(let j=top;j<=btm;j++){
+    let a=au*(l+.5-x2)+av*(j+.5-y2),b=bu*(l+.5-x2)+bv*(j+.5-y2),t=j*w+l;
+    for(let i=l;i<=r;i++,a+=au,b+=bu,t++){
+     const c=1-a-b;if(a<-.00001||b<-.00001||c<-.00001)continue;
+     const z=a*A[2]+b*B[2]+c*C[2],m=t*4;
+     if(!ignore&&z+1e-6<depth[t])continue;
+     if(!col){depth[t]=z;continue}
+     if(!alpha){
+       depth[t]=z;
+       const u=(a*A[3]+b*B[3]+c*C[3])|0,v=(a*A[4]+b*B[4]+c*C[4])|0;
+       const test=a*A[5]+b*B[5]+c*C[5]+.063,idx=v*N+u;
+       let dark=(+(map[idx]>test)+ +(map[idx+1]>test)+ +(map[idx+N]>test)+ +(map[idx+1+N]>test))*.25;
+       pixels[m]=col[0]*(1-.29*dark);pixels[m+1]=col[1]*(1-.223*dark);pixels[m+2]=col[2]*(1-.13*dark);pixels[m+3]=255;
+     }else{
+       const s=27*a*b*c,k=.93*s*s,old=pixels[m+3]/255*(1-k),sum=old+k;if(sum<.002)continue;
+       for(let d=0;d<3;d++)pixels[m+d]=(old*pixels[m+d]+k*col[d])/sum;
+       pixels[m+3]=sum*255;
+     }
+    }
+   }
+ }
+ for(const f of mesh)raster(sun(f[0]),sun(f[1]),sun(f[2]),null);
+ for(const t of shade){
+   const [x,y,z]=sun(t),r=t[3]*R;
+   for(let j=Math.floor(y-r);j<=y+r;j++)for(let i=Math.floor(x-r);i<=x+r;i++){
+     if((i-x)**2+(j-y)**2<r*r)map[j*N+i]=Math.max(map[j*N+i],z)
+   }
+ }
+ const prep=faces=>{for(const f of faces)for(let i=0;i<3;i++){const p=f[i];if(p.length===3){const s=sun(p);p.push(s[0],s[1],[])}}}
+ prep(mesh);prep(splat);
+ return function render(width,height,yaw,elev,zoom,mode,check){
+   w=width;h=height;
+   if(!pixels||pixels.length!==w*h*4){pixels=new Uint8ClampedArray(w*h*4);depth=new Float32Array(w*h)}
+   pixels.fill(0);depth.fill(-1e6);
+   const rad=Math.PI/180,s=Math.sin(yaw*rad),c=Math.cos(yaw*rad),se=Math.sin(elev*rad),ce=Math.cos(elev*rad);
+   const scale=.96*zoom*Math.min(w/19.02,h/(2*Math.max(9.48*se+ce*1.81,5.63*se+ce*4.76)));
+   function project(p){
+     const x=p[0],y=p[1],z=p[2]-1.23,q=s*x+c*y;
+     let o=p[5]||[];o[0]=w/2+scale*(c*x-s*y);o[1]=h/2+scale*(se*q-ce*z);o[2]=ce*q+se*z;o[3]=p[3];o[4]=p[4];o[5]=p[2];return o
+   }
+   if(mode!==2)for(const f of mesh)raster(project(f[0]),project(f[1]),project(f[2]),f[3],false,false)
+   if(mode!==1){
+    for(const t of splat){let p=t[4];t[5]=ce*(s*p[0]+c*p[1])+se*p[2]}
+    splat.sort((a,b)=>a[5]-b[5]);
+    for(const t of splat)raster(project(t[0]),project(t[1]),project(t[2]),t[3],true,!check);
+   }
+   return {data:pixels,w,h,anchors:[project([-2.94,-1.82,6.02]),project([6.45,-.45,2.62])]}
+ }
+}
+'use strict';
+const $=sel=>document.querySelector(sel),$$=sel=>[...document.querySelectorAll(sel)];
+const canvas=$('#city'),ctx=canvas.getContext('2d'),render=cityRenderer(),modes=$$('.modes button'),depth=$('#depth'),spin=$('#spin'),expand=$('#expand');
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v)),deg=v=>(v+3600)%360;
+let yaw=31,pitch=30,zoom=1,mode=0,auto=false,big=false,drag=null,ticket,previous=0,moveTimer,scaling=false;
+const request=()=>{if(!ticket)ticket=requestAnimationFrame(paint)};
+function paint(t){
+ ticket=0;
+ if(auto){yaw=deg(yaw+Math.min(90,t-previous)*.014);previous=t}
+ const fast=drag||auto||scaling;
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h)return;
+ const ratio=Math.min(fast?1:2,(fast?623:1600)/Math.max(w,h));
+ let W=Math.round(ratio*w),H=Math.round(ratio*h);
+ if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+ const {data,anchors}=render(W,H,yaw,pitch,zoom,mode,depth.checked);
+ ctx.putImageData(new ImageData(data,W,H),0,0);
+ $$('.marker').forEach((e,i)=>{
+   const x=anchors[i][0]/W,y=anchors[i][1]/H;
+   e.classList.toggle('out',!!fast||mode===(i?1:2)||Math.abs(yaw-31)>7||Math.abs(pitch-30)>5||Math.abs(zoom-1)>.05||big);
+   e.style.top=y*100+'%';e.style.left=x*100+'%';
+ });
+ if(auto)request();
+}
+function rotate(on){
+ auto=on;spin.setAttribute('aria-pressed',String(on));previous=performance.now();
+ spin.title=on?'자동 회전 정지':'자동 회전';spin.setAttribute('aria-label',spin.title);request()
+}
+spin.onclick=()=>rotate(!auto);
+function magnify(factor){
+ zoom=clamp(zoom*factor,.72,2.7);
+ $('#less').disabled=zoom<=.72;$('#more').disabled=zoom>=2.7;request()
+}
+function reset(){rotate(false);yaw=31;pitch=30;zoom=1;magnify(1)}
+$('#reset').onclick=reset;
+$('#less').onclick=()=>magnify(1/1.16);$('#more').onclick=()=>magnify(1.16);
+canvas.addEventListener('wheel',e=>{
+ if(e.metaKey||e.ctrlKey)return;
+ const factor=Math.exp(clamp(-e.deltaY*.0015,-.24,.24));
+ if((zoom===2.7&&factor>1)||(zoom===.72&&factor<1))return;
+ e.preventDefault();scaling=true;magnify(factor);clearTimeout(moveTimer);moveTimer=setTimeout(()=>{scaling=false;request()},154)
+},{passive:false});
+canvas.addEventListener('pointerdown',e=>{
+ if(drag||e.button!==0)return;rotate(false);canvas.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:yaw,p:pitch,w:Math.min(canvas.clientWidth,canvas.clientHeight*1.5)}
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ yaw=deg(drag.a-(e.clientX-drag.x)*255/drag.w);pitch=clamp(drag.p+(e.clientY-drag.y)*104/drag.w,9,79);request()
+});
+for(const name of ['pointerup','lostpointercapture','pointercancel'])canvas.addEventListener(name,e=>{if(e.pointerId===drag?.id){drag=null;request()}});
+canvas.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','-','_','+','=','r','R',' '].includes(e.key))return;
+ e.preventDefault();
+ if(e.key===' '){rotate(!auto);return}
+ rotate(false);if(e.key==='ArrowLeft')yaw=deg(yaw-8);if(e.key==='ArrowRight')yaw=deg(yaw+8);
+ if(e.key==='ArrowUp')pitch=clamp(pitch+5,9,79);if(e.key==='ArrowDown')pitch=clamp(pitch-5,9,79);
+ if(['+','='].includes(e.key))magnify(1.16);if(['-','_'].includes(e.key))magnify(1/1.16);if(e.key.toLowerCase()==='r')reset()
+};
+function setBig(on){
+ big=on;document.body.classList.toggle('big',on);expand.setAttribute('aria-pressed',String(on));
+ expand.title=on?'크게 보기 닫기':'크게 보기';expand.setAttribute('aria-label',expand.title);
+ $$('.topBar,.story,aside,.article,footer').forEach(e=>e.inert=on);
+ $('#depthText').hidden=true;$('#aboutDepth').setAttribute('aria-expanded','false');request()
+}
+expand.onclick=()=>setBig(!big);
+function choose(i){
+ mode=i;modes.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));depth.disabled=mode!==0;
+ $('#modeText').textContent=[depth.checked?'건물에 가려진 잎은 보이지 않습니다.':'건물 뒤에 있는 잎도 벽 위에 겹쳐 보입니다.','건물, 도로, 나무줄기를 이루는 면만 보입니다.','수관을 이루는 반투명 삼각형만 보입니다.'][mode];request();
+}
+modes.forEach((b,i)=>b.onclick=()=>choose(i));depth.onchange=()=>choose(mode);
+function hint(on){$('#depthText').hidden=!on;$('#aboutDepth').setAttribute('aria-expanded',String(on))}
+$('#aboutDepth').onclick=()=>hint($('#depthText').hidden);
+function navOpen(on){$('#menu').setAttribute('aria-expanded',String(on));$('#mainnav').classList.toggle('open',on)}
+$('#menu').onclick=()=>navOpen(!$('#mainnav').classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))navOpen(false);if(!e.target.closest('.depthrow'))hint(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){navOpen(false);hint(false);if(big)setBig(false)}});
+let toastTimer;
+$('#share').onclick=async()=>{
+ const url=new URL(location.href);url.hash='';url.search='';
+ try{await navigator.clipboard.writeText(url.href);let n=$('#notice');n.textContent='링크를 복사했습니다.';n.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.hidden=true,2100)}
+ catch{ $('#linkUrl').value=url.href;$('#copyDialog').showModal();$('#linkUrl').select() }
+};
+const links=$$('#mainnav a'),targets=links.map(e=>$(e.hash));
+function scrollNav(){
+ let active=targets.reduce((j,s,i)=>s.getBoundingClientRect().top<=135?i:j,0);
+ links.forEach((e,i)=>i===active?e.setAttribute('aria-current','location'):e.removeAttribute('aria-current'));
+ if(auto&&!big&&canvas.getBoundingClientRect().bottom<0)rotate(false)
+}
+window.addEventListener('scroll',scrollNav,{passive:true});scrollNav();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rotate(false)});
+new ResizeObserver(request).observe(canvas);request();
+function footprints(){
+ const gamma=+$('#exponent').value;$('output').textContent=gamma.toFixed(2);
+ $$('.three canvas').forEach((el,kind)=>{
+   const W=400,H=258;el.width=W;el.height=H;
+   const data=new Uint8ClampedArray(4*W*H);
+   for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+     const x=(i+.5)/W,y=(j+.5)/H;
+     const p=(.82-y)/.72,r=(x-.14-.36*p)/.72,q=1-p-r;
+     const inTri=p>=0&&q>=0&&r>=0;
+     const f=x-.5,g=y-.58;
+     let a=kind===2?Math.exp(-.5*((f/.139)**2+((g-.21*f)/.116)**2)):inTri?(kind===0?1:(27*p*q*r)**gamma):0;
+     if(kind===1&&inTri&&Math.min(p,q,r)<.006)a=Math.max(a,.32);
+     const idx=4*(j*W+i);data[idx]=34;data[idx+1]=96;data[idx+2]=231;data[idx+3]=255*a;
+   }
+   el.getContext('2d').putImageData(new ImageData(data,W,H),0,0)
+ })
+}
+$('#exponent').oninput=footprints;footprints();
+const observer=new IntersectionObserver(items=>{
+ if(!items.some(x=>x.isIntersecting))return;observer.disconnect();
+ $$('.depthCompare canvas').forEach((el,i)=>{
+   let w=720,h=436;el.width=w;el.height=h;const frame=render(w,h,22,19,1.24,0,!i);
+   el.getContext('2d').putImageData(new ImageData(frame.data,w,h),0,0)
+ })
+},{rootMargin:'350px'});
+observer.observe($('.depthCompare'));
+</script></body></html>
