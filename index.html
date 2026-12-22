@@ -24,7 +24,7 @@
   <meta name="theme-color" content="#102334">
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="styles.css?v=20261219b">
+  <link rel="stylesheet" href="styles.css?v=20261222a">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Jisung Yoo","alternateName":"유지성","jobTitle":"Senior Applied Research Scientist","worksFor":{"@type":"Organization","name":"NAVER LABS"},"alumniOf":{"@type":"CollegeOrUniversity","name":"KAIST"},"url":"https://jisung3d.github.io/","image":"https://jisung3d.github.io/assets/portrait.jpg","email":"mailto:jisung.lucas.yoo@gmail.com","knowsAbout":["3D reconstruction","Neural rendering","3D Gaussian Splatting","Generative 3D","Computational photography"],"sameAs":["https://scholar.google.co.kr/citations?user=WkfzxM8AAAAJ","https://www.linkedin.com/in/jisung-yoo-7b340662","https://github.com/jisung3d"]}
   </script>
@@ -39,6 +39,7 @@
     <nav aria-label="Main">
       <a href="#work">Work</a>
       <a href="#research">Research</a>
+      <a href="#tech-notes">Tech Notes</a>
       <a href="#experience">Experience</a>
       <a href="#publications">Publications</a>
       <a href="#awards">Patents &amp; awards</a>
@@ -165,6 +166,25 @@
         <p>If two virtual cameras approach the same building from different directions, the windows should line up. I explore how to combine 3D Gaussian Splatting, video diffusion and feed-forward reconstruction to keep generated details consistent across camera paths.</p>
         <p>I also explore how to change lighting and seasons while preserving geometry. My longer-term interests include world models and visual simulation for robotics and autonomous driving.</p>
       </div>
+    </section>
+
+    <section id="tech-notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Tech Notes</h2>
+      <article class="note-entry" aria-labelledby="note-flyover">
+        <a class="note-preview" href="flyover/#spot-tower" aria-label="Compare all three views of Tokyo Tower">
+          <img src="flyover/assets/tokyo-tower.webp" alt="Tokyo Tower as a mesh, as triangle splats, and with both layers combined" width="1608" height="800" loading="lazy">
+          <span aria-hidden="true"><span>Mesh</span><span>Splats</span><span>Composite</span></span>
+        </a>
+        <div>
+          <time class="year" datetime="2026-12-21">Dec 21, 2026</time>
+          <h3 id="note-flyover"><a href="flyover/">Meshes and triangle splats in Apple Maps Flyover</a></h3>
+          <p>Why does Tokyo Tower lose its antenna in the mesh-only view? Rotate an interactive 3D model and compare the two layers at six locations.</p>
+          <div class="note-links">
+            <a href="flyover/" hreflang="en" lang="en">Read in English <span aria-hidden="true">→</span></a>
+            <a href="flyover/ko/" hreflang="ko" lang="ko">한국어로 읽기 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section id="experience" aria-labelledby="experience-heading">

@@ -230,6 +230,36 @@ footer > span { margin-right: auto; }
   .honors li { grid-template-columns: 1fr; gap: .1rem; }
   footer { gap: .65rem 1rem; font-size: .84rem; }
 }
+/* Technical articles */
+.note-entry { display: grid; grid-template-columns: 30% 1fr; align-items: center; gap: 6%; margin-top: 1.35rem; }
+.note-entry + .note-entry { border-top: 1px solid var(--faint); padding-top: 1.35rem; }
+.note-entry h3 { font-size: 1.32rem; margin: .38rem 0 .6rem; text-wrap: balance; }
+.note-entry h3 a { color: var(--ink); }
+.note-entry h3 a:hover { color: var(--blue); }
+.note-entry p { text-wrap: pretty; }
+.note-preview { display: block; border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; color: var(--body); }
+.note-preview > span { display: grid; grid-template-columns: repeat(3,1fr); background: #f5f8fa; text-align: center; font: 500 .78rem/2.15 var(--display); }
+.note-preview > span span + span { border-left: 1px solid var(--line); }
+.note-preview:hover { border-color: var(--blue); text-decoration: none; }
+.note-links { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin-top: .6rem; font-size: .93rem; }
+.note-links a { padding: .25rem 0; }
+@media (min-width:49.01rem) and (max-width:62rem) {
+  nav { column-gap: 1.22vw; }
+  nav a { font-size: .85rem; }
+}
+@media (max-width:49rem) {
+  .note-entry { grid-template-columns: 1fr; gap: 1rem; }
+  .note-preview { max-width: 24rem; }
+  .note-entry h3 { font-size: 1.22rem; }
+  nav { column-gap: .6rem; }
+}
+@media (max-width:40rem) {
+  .site-header { position: relative; }
+  .site-header nav { grid-template-columns: auto auto auto; }
+  .site-header nav a[href^="mailto:"] { position: absolute; top: 1.15rem; right: 0; }
+  .site-header nav a:nth-child(3n+2) { text-align: center; }
+}
+
 @media print {
   body { max-width: none; padding: 0; color: #000; font-size: 10pt; }
   .site-header, .skip, .toggle, iframe, footer a:last-child, .demos { display: none; }
