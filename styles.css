@@ -232,7 +232,6 @@ footer > span { margin-right: auto; }
 }
 /* Technical articles */
 .note-entry { display: grid; grid-template-columns: 30% 1fr; align-items: center; gap: 6%; margin-top: 1.35rem; }
-.note-entry + .note-entry { border-top: 1px solid var(--faint); padding-top: 1.35rem; }
 .note-entry h3 { font-size: 1.32rem; margin: .38rem 0 .6rem; text-wrap: balance; }
 .note-entry h3 a { color: var(--ink); }
 .note-entry h3 a:hover { color: var(--blue); }
@@ -243,6 +242,26 @@ footer > span { margin-right: auto; }
 .note-preview:hover { border-color: var(--blue); text-decoration: none; }
 .note-links { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin-top: .6rem; font-size: .93rem; }
 .note-links a { padding: .25rem 0; }
+/* The archive opens on demand once there is more than one note. */
+.note-archive { margin-top: 1rem; }
+.note-archive:not(:has(> ul > li + li)) { display: none; }
+.note-archive summary { width: fit-content; padding: .6rem .5rem .6rem 0; }
+.note-archive:not([open]) .toggle span:last-child,
+.note-archive[open] .toggle span:first-child { display: none; }
+.note-archive li {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: .85rem 0;
+  border-top: 1px solid var(--faint);
+}
+.note-archive li a:first-of-type { font-weight: 500; color: var(--ink); }
+.note-archive li a:last-child { font-size: .9rem; }
+@media (max-width: 40rem) {
+  .note-archive li { grid-template-columns: minmax(0, 1fr) auto; gap: .28rem .85rem; }
+  .note-archive time { grid-column: 1 / -1; }
+}
 @media (min-width:49.01rem) and (max-width:62rem) {
   nav { column-gap: 1.22vw; }
   nav a { font-size: .85rem; }
